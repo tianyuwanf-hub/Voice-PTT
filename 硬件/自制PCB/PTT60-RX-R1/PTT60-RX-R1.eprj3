@@ -1,0 +1,96 @@
+{
+  "name": "PTT60-RX-R1",
+  "owner_uuid": "016c45fc04314e0baaab6bc2cd197402",
+  "creator_uuid": "016c45fc04314e0baaab6bc2cd197402",
+  "created_at": "2026-12-22 23:14:40",
+  "updated_at": "2026-12-22 23:14:40",
+  "modifier_uuid": "016c45fc04314e0baaab6bc2cd197402",
+  "content": "USB-A 无线语音接收器",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 1,
+  "g_ticket": 1,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "default_sheet": "f30f5f146ea05096",
+  "branch_uuid": "",
+  "pcb_count": 0,
+  "format": "folder",
+  "profile": {
+    "boards": {
+      "ca85182154004e41": {
+        "uuid": "ca85182154004e41",
+        "title": "Board1",
+        "zIndex": 1
+      }
+    },
+    "schematics": {
+      "cf70a90a728585a1": {
+        "uuid": "cf70a90a728585a1",
+        "name": "Schematic1",
+        "board": "ca85182154004e41",
+        "source": "",
+        "version": "1797954720265",
+        "updateTime": 1797954720265
+      }
+    },
+    "sheets": {
+      "dc22c36305d4713f": {
+        "uuid": "dc22c36305d4713f",
+        "title": "P1",
+        "schematic_uuid": "cf70a90a728585a1",
+        "zIndex": 1,
+        "source": "",
+        "version": "1797954700581",
+        "updateTime": 1797954700581
+      }
+    },
+    "pcbs": {
+      "a0fe1c4e55ab9041": {
+        "uuid": "a0fe1c4e55ab9041",
+        "title": "PCB1",
+        "board": "ca85182154004e41",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1798004838273",
+        "updateTime": 1798004838273
+      }
+    },
+    "panels": {
+      "e5601d5287af729f": {
+        "uuid": "e5601d5287af729f",
+        "title": "Panel1",
+        "zIndex": null
+      }
+    },
+    "blockSymbols": {},
+    "owner": {
+      "uuid": "016c45fc04314e0baaab6bc2cd197402"
+    },
+    "simSchematics": {},
+    "simulations": {}
+  },
+  "config": {
+    "defaultSheet": "f30f5f146ea05096",
+    "settings": {
+      "UNIVERSAL": {
+        "dataType": "UNIVERSAL",
+        "data": {
+          "allowLibRename": true,
+          "defaultNetName": true,
+          "wireMultipleNet": true,
+          "netFlagCrossLayerConnection": true,
+          "netLabelCrossPageConnection": true,
+          "busGenerateNetClass": true,
+          "relevanceDisplayRow": "SINGLE",
+          "relevanceBelongSchPage": "NAME",
+          "relevanceLocation": "ZONE",
+          "multipartCrossLayer": true,
+          "nonElectronicAddIntoBom": false,
+          "nonElectronicUpdatePcb": false
+        }
+      }
+    }
+  }
+}

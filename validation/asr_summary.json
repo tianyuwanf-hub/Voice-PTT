@@ -1,0 +1,82 @@
+[
+  {
+    "mix": "clean",
+    "chain": "source",
+    "files": 16,
+    "edits": 20,
+    "characters": 382,
+    "cer_percent": 5.24,
+    "saturated_samples": 0,
+    "mean_decode_ms": 124
+  },
+  {
+    "mix": "clean",
+    "chain": "firmware",
+    "files": 16,
+    "edits": 19,
+    "characters": 382,
+    "cer_percent": 4.97,
+    "saturated_samples": 0,
+    "mean_decode_ms": 125
+  },
+  {
+    "mix": "fan_10dB",
+    "chain": "source",
+    "files": 16,
+    "edits": 18,
+    "characters": 382,
+    "cer_percent": 4.71,
+    "saturated_samples": 0,
+    "mean_decode_ms": 123
+  },
+  {
+    "mix": "fan_10dB",
+    "chain": "firmware",
+    "files": 16,
+    "edits": 17,
+    "characters": 382,
+    "cer_percent": 4.45,
+    "saturated_samples": 0,
+    "mean_decode_ms": 121
+  },
+  {
+    "mix": "keys_10dB",
+    "chain": "source",
+    "files": 16,
+    "edits": 22,
+    "characters": 382,
+    "cer_percent": 5.76,
+    "saturated_samples": 0,
+    "mean_decode_ms": 119
+  },
+  {
+    "mix": "keys_10dB",
+    "chain": "firmware",
+    "files": 16,
+    "edits": 19,
+    "characters": 382,
+    "cer_percent": 4.97,
+    "saturated_samples": 0,
+    "mean_decode_ms": 119
+  },
+  {
+    "mix": "keys_0dB",
+    "chain": "source",
+    "files": 16,
+    "edits": 25,
+    "characters": 382,
+    "cer_percent": 6.54,
+    "saturated_samples": 0,
+    "mean_decode_ms": 121
+  },
+  {
+    "mix": "keys_0dB",
+    "chain": "firmware",
+    "files": 16,
+    "edits": 28,
+    "characters": 382,
+    "cer_percent": 7.33,
+    "saturated_samples": 0,
+    "mean_decode_ms": 124
+  }
+]

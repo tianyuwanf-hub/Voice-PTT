@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PTT60 · 双板装配与试机 | R1</title>
+<style>
+:root{--ink:#163232;--mute:#546d6b;--paper:#f4f7f5;--rule:#d6e0dd;--teal:#066956;--mint:#d8f0e7;--orange:#f6af4d;--warn:#874212;--mono:Consolas,"SFMono-Regular",monospace;--r:16px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:16px}body{background:var(--paper);color:var(--ink);margin:0;font:15px/1.75 "Microsoft YaHei UI","Microsoft YaHei","PingFang SC",system-ui,sans-serif}
+main,header{max-width:1220px;width:92%;margin:auto}header,.row,.seg,nav,.spread,.flex{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{padding:20px 0 17px;border-bottom:1px solid var(--rule);justify-content:space-between}
+.logo{display:flex;align-items:center;gap:12px;font:700 18px var(--mono);letter-spacing:.03em}.logo svg{width:42px;height:38px}.muted,small,.num{color:var(--mute)}.small,small{font-size:13px}.num,.tag,code,.mono{font-family:var(--mono)}
+.tag{font-size:12px;letter-spacing:.065em;border-radius:5px;padding:4px 8px;background:#e5eeeb}.spread{justify-content:space-between}.row{gap:8px}nav{gap:24px}
+a{color:var(--teal);text-underline-offset:4px;overflow-wrap:anywhere}a:hover{text-decoration-thickness:2px}nav a{text-decoration:none;color:#445f5c;font-size:14px;font-weight:600}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(24px,2.6vw,34px);line-height:1.35;letter-spacing:.015em;font-weight:700}h2{font-size:22px;margin-bottom:14px}h3{font-size:16px}h1+p{margin-top:6px}strong{font-weight:650}.headline{margin:26px 0 18px}
+button,input{font:inherit;color:inherit}button,.button{border:1px solid var(--rule);background:white;cursor:pointer;padding:7px 14px;border-radius:8px;font-size:14px;line-height:1.45;text-decoration:none;transition:.12s}
+button:hover,.button:hover{background:#eff5f2;border-color:#8ab9ab}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #d79b3a;outline-offset:3px}
+button[aria-pressed=true],.button.primary{background:var(--teal);border-color:var(--teal);color:white}
+.seg{display:inline-flex;padding:4px;background:#e2eae7;border-radius:11px;gap:3px}.seg button{border:1px solid transparent;background:transparent;color:var(--mute);font-weight:600}.seg button[aria-pressed=true]{background:white;border-color:#cbdad5;box-shadow:0 1px 3px #09372d10;color:var(--ink)}.seg button:hover{color:var(--ink)}
+#unit button{padding:9px 18px}#unit button[aria-pressed=true]{color:#fff;background:var(--teal);border-color:var(--teal)}
+.box{background:white;border:1px solid var(--rule);border-radius:var(--r);padding:24px;min-width:0}.boardlab{display:grid;grid-template-columns:minmax(0,1.17fr) minmax(380px,1fr);gap:16px;align-items:stretch}
+.view{padding:0;background:#102d31;position:relative;display:flex;flex-direction:column;overflow:hidden;border:1px solid #143238;border-radius:var(--r);color:#effbf8;min-width:0}
+.vhead,.vfoot{background:#143437;min-height:60px;gap:8px;padding:12px 17px}.vhead button,.vfoot button{padding:6px 11px;background:transparent;color:#c2dfd8;border:1px solid #507170;font-size:13px}.view button:hover{border-color:#a8d8cc;color:#fff}.view button[aria-pressed=true]{background:#d8f2e9;border-color:#d8f2e9;color:#11493e}
+.view small{color:#c2dbd8}.view a{color:#b9e2d9}.vfoot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:5px 9px}
+.viewport{position:relative;isolation:isolate;min-height:455px;height:clamp(480px,57vh,596px);flex:auto;overflow:hidden;background-color:#102c30;background-image:radial-gradient(ellipse at 50% 50%,#17504b99,transparent 69%),radial-gradient(#87d5cb35 .85px,transparent .85px);background-size:100% 100%,17px 17px;background-position:center}
+#art,#model{position:absolute;inset:0;height:100%;width:100%}#art{display:flex;justify-content:center;align-items:center}#board{position:relative;user-select:none;flex:none;box-shadow:0 12px 19px #0006;cursor:crosshair;background:#112c32}#boardImage{width:100%;height:100%;display:block;pointer-events:none}
+#boardLayer{position:absolute;inset:0;pointer-events:none;overflow:visible}#model{touch-action:none;cursor:grab;outline-offset:-4px}#model:active{cursor:grabbing}
+#modelHelp{left:6%;right:6%;top:38%;padding:16px;background:#163c3d;position:absolute;z-index:3;border-radius:12px}
+#axis,#dimension{position:absolute;text-align:center;bottom:5px;font-size:12px;color:#b0d6ce;left:0;right:0;pointer-events:none}#axis{bottom:auto;top:6px}
+#readme3d{display:inline-flex;align-items:center;gap:7px;font-size:12px}input[type=checkbox]{accent-color:var(--teal)}
+#navigator{display:flex;flex-direction:column;gap:14px;padding:20px 22px}
+#badge{font-size:13px;color:var(--teal);background:#e5f4ee;padding:2px 10px;border-radius:20px}.count{display:flex;align-items:center;gap:10px}#boardName{margin:0;font-size:20px}
+#filter{width:100%;display:block;background:#f8fbf9;border-radius:8px;font-size:14px;padding:9px 12px;border:1px solid var(--rule)}
+#keys{display:flex;flex-direction:column;gap:12px}.group{display:grid;grid-template-columns:58px 1fr;align-items:baseline;gap:7px}.keylist{display:flex;flex-wrap:wrap;gap:5px}.keylist button{font:600 14px/1 var(--mono);padding:7px 9px;min-width:40px;position:relative;border-radius:6px}.keylist button[data-kind=manual]:not([aria-pressed=true]){background:#fff4e3;border-color:#efd6b2;color:#823f12}
+.keylist button[data-kind=wire]:not([aria-pressed=true]){color:#006c5b;border-color:#a2d1c5;background:#e8f6ef}
+#info{border-top:1px solid var(--rule);padding-top:14px;font-size:14px;flex:auto;overflow-wrap:anywhere}#info h3{font-size:18px}#info h3 .mono{font-size:20px;color:var(--teal);padding-right:6px}#info .part{padding:2px 0 5px;font-weight:500}
+#notes{margin:7px 0}.pinbar{display:flex;gap:6px;flex-wrap:wrap;max-height:130px;overflow:auto}.pin{display:inline-flex;gap:6px;align-items:center;color:#34544d;background:#eff5f2;padding:3px 7px;border-radius:4px;border:1px solid transparent;font:13px/1.45 var(--mono)}.pin b{font-weight:bold;color:var(--teal)}.pin[aria-pressed=true] b{color:#ffde92}.pin.warn{background:#fff0dc;color:#743b14}.pin.warn[aria-pressed=true]{color:#fff;background:#894710}
+#next{font-size:13px;padding:6px 9px}#info a{font-family:var(--mono)}#fit{margin-top:9px;font-size:13px;color:var(--mute)}
+.shortcut{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:17px 0 0}#tipbar{background:#fff5e5;border:1px solid #ead6b5;border-radius:10px;margin-top:17px;padding:11px 16px;color:#713f19;font-size:14px}
+section{margin:32px 0}.columns{display:grid;grid-template-columns:1fr 1fr;gap:16px}.lists{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.seq{font:600 14px var(--mono);color:var(--teal);letter-spacing:.02em;margin-right:10px;vertical-align:middle}
+.box p+p,.box h3+p,.box ul+p,.box table+p,.box table+div{margin-top:10px}.box h3~h3{margin-top:21px}.box h3{line-height:1.5}.box ul,.box ol{margin:10px 0 0;padding-left:1.45em}
+li+li{margin-top:7px}.box>p,.box li{color:#3d5755;font-size:14px}.box strong{color:var(--ink)}.box>p.warn{color:#884718}
+table{width:100%;border-collapse:collapse;margin:12px 0 0;text-align:left;font-size:14px}
+td,th{padding:8px 9px;border-bottom:1px solid var(--rule);vertical-align:top}th{font-size:13px;color:var(--mute);font-weight:500;background:#f5f8f7}td:nth-child(1){font-weight:600}.tbl{overflow-x:auto}.tbl table{min-width:330px}.count td{white-space:nowrap}
+.stage{background:#fff6e8;color:var(--warn);padding:4px 10px;border:1px solid #eddbbc;border-radius:8px;font-size:13px}.rule{margin:18px 0;border-top:1px solid var(--rule)}
+.diagram{width:100%;max-width:540px;margin:10px auto 0;display:block}.caption{font-size:13px;color:var(--mute)}.caps{font-size:11px;line-height:1.3;letter-spacing:.09em;color:var(--mute);font-family:var(--mono)}
+#costs{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:16px}#costs label{color:var(--mute);font-size:13px}#costs input{display:block;width:100%;min-width:0;color:var(--ink);margin-top:3px;padding:7px 9px;border:1px solid var(--rule);border-radius:6px;font:16px var(--mono)}
+#total{margin-top:14px;padding:10px 14px;color:var(--teal);background:#edf7f2;border-radius:8px;display:block;font-size:15px}
+#steps label{display:flex;align-items:baseline;gap:9px;margin-top:11px;font-size:14px}#steps input{width:16px;height:16px;margin:0;flex-shrink:0}#steps label:has(:checked){color:var(--mute);text-decoration:line-through}#progress{background:#e6f0eb;color:var(--teal);padding:3px 9px;border-radius:7px;font:600 13px var(--mono)}
+footer{margin:30px auto;padding:20px 0;border-top:1px solid var(--rule);font-size:13px;color:var(--mute)}[hidden]{display:none!important}
+@media(max-width:960px){.boardlab{grid-template-columns:1fr 1fr}.lists{grid-template-columns:1fr 1fr}.lists .box:last-child{grid-column:1/-1}#navigator,.box{padding:18px}#navigator{gap:12px}.group{grid-template-columns:46px 1fr}.keylist{gap:4px}.keylist button{min-width:35px;padding:6px 7px}.vhead,.vfoot{padding:11px}.headline{margin:20px 0 14px}main,header{width:94%}.columns{gap:12px}#costs{grid-template-columns:1fr 1fr}}
+@media(max-width:765px){main,header{width:92%}header{padding:14px 0}nav{gap:13px}nav a{font-size:13px}.headline{align-items:flex-start}.headline p{font-size:14px}.boardlab,.columns,.lists{grid-template-columns:minmax(0,1fr);gap:13px}.viewport{min-height:320px;height:min(109vw,505px)}#navigator{gap:12px}.group{grid-template-columns:48px 1fr}.vhead,.vfoot{min-height:auto}.vhead button,.vfoot button{padding:6px 8px}#unit{width:100%;flex-wrap:nowrap}#unit button{flex:1;white-space:nowrap;padding:8px}.box{padding:17px}.shortcut{gap:7px}.button{font-size:13px;padding:8px 11px}.view{border-radius:13px}td,th{padding:7px 5px}section{margin:24px 0}.row{gap:6px}.seq{font-size:13px}#navigator{padding:16px}.pinbar{max-height:105px}}
+@media print{body{background:white;color:black;-webkit-print-color-adjust:exact;print-color-adjust:exact}header,main{width:100%}nav,.shortcut,.vfoot,#model,#modelHelp,#filter,#next,.interactive,.seg{display:none!important}#art{display:flex!important}.boardlab,.columns{grid-template-columns:1fr 1fr}.viewport{height:480px}.box,.view{break-inside:avoid}section{break-before:auto}.lists{grid-template-columns:1fr}a{color:inherit;text-decoration:none}.headline{margin:10px 0}#board{max-width:90%}}
+</style></head>
+<body>
+<header><div class="logo"><svg viewBox="0 0 44 40" aria-hidden="true"><rect x="1" y="1" width="40" height="38" rx="12" fill="#096651"/><path d="M10 18v4m5-10v16m6-21v26m6-21v16m5-10v4" stroke="#eefcf6" stroke-width="2.7" stroke-linecap="round"/></svg>PTT60 <span class="tag">REV 01</span></div>
+<nav><a href="#layout">焊盘与三维</a><a href="#make">打样</a><a href="#wire">接线</a><a href="#test">验收</a><a href="双板原理图.pdf">原理图 ↗</a></nav></header>
+<main>
+<div class="headline spread" id="layout"><div><h1>双键无线语音器</h1><p class="muted">单面机器贴片，模组和大件手焊。点位号查看焊盘、方向和接线。</p></div>
+<div class="seg" id="unit" aria-label="选择板子"><button data-t="TX" aria-pressed="true">TX　手持端</button><button data-t="RX" aria-pressed="false">RX　接收器</button></div></div>
+<div class="boardlab">
+<div class="view">
+<div class="vhead spread"><div class="row"><button data-view="map" aria-pressed="true">焊盘定位</button><button data-view="3d" aria-pressed="false">三维装配</button></div>
+<div class="row" id="sides"><button data-face="F" aria-pressed="true">顶面</button><button data-face="B" aria-pressed="false">底面</button></div></div>
+<div class="viewport" id="viewport">
+<div id="art"><div id="board"><img alt="本板的 Gerber 焊盘和丝印" id="boardImage" draggable="false"><svg id="boardLayer" aria-hidden="true" width="100%" height="100%"></svg></div></div>
+<canvas id="model" hidden tabindex="0" aria-label="三维板件预览，用鼠标拖动或键盘方向键旋转"></canvas>
+<div id="axis"></div><div id="dimension"></div>
+<p hidden id="modelHelp">本机无法初始化 WebGL。焊盘定位仍然可用，也可用 CAD 软件打开下方的 STEP 模型。</p>
+</div>
+<div class="vfoot"><div id="mapBar" class="spread" style="flex:1"><small id="mapHint"></small><a id="full" href="工程核对/TX_F.svg" target="_blank" rel="noopener">放大原图 ↗</a></div>
+<div id="modelBar" hidden class="spread" style="flex:1"><div class="row"><button id="reset">复位</button><button id="in" aria-label="放大">＋</button><button id="out" aria-label="缩小">−</button></div><label id="readme3d"><input id="extra" type="checkbox" checked>参考件</label><small>拖动旋转</small></div></div></div>
+<div id="navigator" class="box">
+<div class="spread"><div><div class="caps" id="code"></div><h2 id="boardName"></h2></div><span id="badge"></span></div>
+<input id="filter" placeholder="查位号、立创编号、型号或信号名" autocomplete="off" type="search" aria-label="查找元件">
+<div id="keys"></div><div id="info" aria-live="polite"></div>
+</div>
+</div>
+<div class="shortcut">
+<a id="project" class="button primary" href="PTT60-TX-R1/PTT60-TX-R1.eprj3">打开工程</a><a class="button" id="fab" href="生产资料/TX_手持端/">生产资料</a><a id="step" class="button" href="三维装配/PTT60-TX-R1.step">STEP 装配</a><a class="button" href="手焊定位与试握.pdf">定位图与原大纸样</a><a class="button" href="手焊与另购.csv">手焊与另购</a><a class="button" href="双板物料总表.csv">完整物料表</a><a class="button" href="打样与焊接.md">工程说明</a>
+</div><div id="tipbar"></div>
+<noscript>请开启本地 JavaScript 查看定位和三维模型。以下生产文件和接线表可以直接使用。</noscript>
+<section id="make">
+<div class="spread"><h2><span class="seq">01</span>分两款打样</h2><span class="stage">首版待投板 · 尚无实物测试</span></div>
+<div class="columns" style="margin-top:8px">
+<div class="box"><h3>裸板用原生工程下单</h3>
+<p>嘉立创 EDA 专业版打开下面两个文件，各自保留整个工程目录。先看下单页能否使用 <strong>1–6 层 OSP EDA 专用券</strong>。点工程名会打开本地文件，若浏览器无法直接启动 EDA，请在 EDA 内打开对应的 .eprj3。</p>
+<div class="tbl"><table><thead><tr><th>工程</th><th>尺寸 / mm</th><th>顶面 SMT</th><th>手焊</th></tr></thead><tbody>
+<tr><td><a href="PTT60-TX-R1/PTT60-TX-R1.eprj3">TX 手持</a></td><td>39 × 53</td><td>34 件 / 19 种</td><td>6 件</td></tr>
+<tr><td><a href="PTT60-RX-R1/PTT60-RX-R1.eprj3">RX 接收</a></td><td>24 × 37</td><td>11 件 / 9 种</td><td>4 件</td></tr>
+</tbody></table></div>
+<p><strong>建议工艺</strong>　每款 5 片，单片出货，FR-4 四层，1.6 mm，绿油白字，无铅 OSP，外铜 1 oz、内铜 0.5 oz。先核对通用叠层 JLC04161H-7628。按下单页面判断最终券资格。</p>
+<p>免费样板不含阻抗服务。若下单叠层改变，须先复算再决定是否修改走线。<a href="https://www.jlc.com/portal/server_guide_65083.html">官方打样规则</a>　<a href="https://www.jlc.com/coupons">领券中心</a></p>
+</div>
+<div class="box"><h3>机贴只传对应板的清单与坐标</h3>
+<p>优先选经济型，仅顶面。上表手焊数量不含接线。请勿把含手焊位号的完整物料表交给贴片厂。</p>
+<div class="tbl"><table><thead><tr><th>板</th><th>机贴料</th><th>贴片中心</th><th>制板核对</th></tr></thead><tbody>
+<tr><td>TX</td><td><a href="生产资料/TX_手持端/PTT60-TX-R1_BOM.csv">BOM</a></td><td><a href="生产资料/TX_手持端/PTT60-TX-R1_CPL.csv">CPL</a></td><td><a href="生产资料/TX_手持端/PTT60-TX-R1_Gerber.zip">Gerber</a></td></tr>
+<tr><td>RX</td><td><a href="生产资料/RX_接收器/PTT60-RX-R1_BOM.csv">BOM</a></td><td><a href="生产资料/RX_接收器/PTT60-RX-R1_CPL.csv">CPL</a></td><td><a href="生产资料/RX_接收器/PTT60-RX-R1_Gerber.zip">Gerber</a></td></tr>
+</tbody></table></div>
+<p>核对所有封装和缺料提示，尤其是 USB-C 朝向、U2 至 U4 的 1 脚、D1 至 D3 的阴极和 Q1。CPL 用原点左上、向下负 Y 的原始坐标。贴片预览要与上方顶面一致。</p>
+<p>TX 的 USB-C 需确认经济型能贴 C165948。检查固定脚是否需手焊补锡。RX 的 USB-A 为插件，先干插后手焊。<a href="https://www.jlc.com/portal/server_guide_30669.html">官方工艺限制</a></p>
+</div></div>
+<div class="box interactive" style="margin-top:16px"><div class="spread"><h3>两笔订单怎么省</h3><small>页面内计算，刷新清空</small></div>
+<p>先看结算页的含料报价。若接收板单独贴片费用高，可把 RX 全板手焊，TX 保留厂贴。旧版<a href="https://www.jlc.com/portal/server_guide_19327.html">官方计费示例</a>每单工程费 50 元，另计料、焊盘和换料等。裸板券能否减免 SMT 要看券面。</p>
+<p>选择一份个人采购表，已合并同料号并列出装 1、2、5 套的净用量。<a href="个人采购/推荐_双板单面机贴.csv">两板均机贴</a>　<a href="个人采购/备选_TX机贴_RX全手焊.csv">仅 TX 机贴</a>　<a href="工程核对/机贴选型参考.csv">19 种机贴料工艺参考</a></p>
+<div id="costs"><label>TX 板和机贴合计 / 元<input type="number" min="0" step=".01" placeholder="含机贴料"></label><label>RX 板和机贴合计 / 元<input type="number" min="0" step=".01" placeholder="含机贴料"></label><label>手焊料和其他合计 / 元<input type="number" min="0" step=".01" placeholder="含电池、运费"></label><label>准备装几套<input type="number" min="1" max="5" step="1" value="1"></label></div>
+<output id="total">输入三项实付金额和套数，查看本批总价及单套分摊。</output>
+</div></section>
+<section id="wire"><h2><span class="seq">02</span>手焊、接线与极性</h2>
+<div class="columns"><div class="box">
+<h3>TX · J2 麦克风</h3>
+<p>顶面天线朝上，左侧六孔从上到下，方孔为 1 脚。选带本地 100 nF 去耦的 INMP441 小板，按信号名逐根焊短软线。</p>
+<table><thead><tr><th>孔位</th><th>板上网络</th><th>接小板</th><th>用途</th></tr></thead><tbody>
+<tr><td>1 □</td><td>MIC_V</td><td>VDD / 3V3</td><td>滤波电源</td></tr>
+<tr><td>2</td><td>GND</td><td>GND</td><td>地</td></tr>
+<tr><td>3</td><td>BCLK</td><td>SCK</td><td>GPIO4</td></tr>
+<tr><td>4</td><td>WS</td><td>WS</td><td>GPIO5</td></tr>
+<tr><td>5</td><td>SD</td><td>SD / DOUT</td><td>GPIO6</td></tr>
+<tr><td>6</td><td>GND</td><td>L/R</td><td>选择左声道</td></tr>
+</tbody></table>
+<p>J2 不装排针。模块声孔朝壳体开孔，用软垫隔开按键撞击，声孔保持畅通。时钟线贴近回流地线，线束沿左边走，避开右上方天线。</p>
+<div class="row"><button data-find="TX J2">看 J2 孔位</button><button data-find="TX SW3">看上键 A</button><button data-find="TX SW4">看下键 B</button></div></div>
+<div class="box"><h3>TX · J3 电池与电源</h3>
+<p class="warn"><strong>顶面右侧，上方方孔 1 接 BAT+，下方圆孔 2 接 BAT−。</strong> 焊前用万用表核对极性。仅接带引线与保护板的单节 3.7 V 锂聚合物电池组，充满电压 4.20 V，建议电池规格允许至少 150 mA 充电、0.5 A 持续放电。</p>
+<p>首次上电先不接电池。断电查短路、限流上电，确认 3.3 V 正常再烧录。R8 为 10 kΩ，标称约 100 mA 充电。SW5 切断稳压使能，关机时 USB-C 仍可充电。检修要断开 USB 和电池。</p>
+<div class="row"><button data-find="TX J3">看电池极性</button><button data-find="TX SW5">找电源开关</button></div>
+<div class="rule"></div><h3>RX · J1 直插电脑</h3>
+<p>指定 Molex 48037-0001。顶面朝上、插头向下，四个信号脚从左到右为 GND、D+、D−、VBUS。弹片的刚体模型和固定槽局部重叠，先试装一只，确认能平贴再焊，不要强压或扩槽。</p>
+<div class="row"><button data-find="RX J1">看 USB-A 朝向</button><button data-find="RX U1">看接收模组</button></div></div></div></section>
+<section id="test"><h2><span class="seq">03</span>从图纸核对到首件验收</h2>
+<div class="columns"><div class="box"><h3>USB 差分线与回流</h3>
+<svg class="diagram" viewBox="0 0 475 160" role="img" aria-label="USB 共面差分走线和 L2 参考地示意，单位毫米">
+<defs><marker id="a" markerWidth="5" markerHeight="5" refX="2.5" refY="2.5" orient="auto-start-reverse"><path d="M5 0 0 2.5 5 5" fill="#356260"/></marker></defs>
+<rect x="11" y="70" width="453" height="60" fill="#e7efeb"/><path d="M11 69H464" stroke="#4e9a80" stroke-width="7"/>
+<g fill="#b7692a"><rect x="11" y="73" width="75" height="11"/><rect x="142" y="73" width="64" height="11"/><rect x="253" y="73" width="64" height="11"/><rect x="373" y="73" width="91" height="11"/><rect x="11" y="123" width="453" height="7"/></g>
+<g font-family="Consolas, monospace" fill="#163f3b" font-size="13" text-anchor="middle"><text x="46" y="55">GND</text><text x="114" y="29">0.25</text><text x="174" y="29">0.284</text><text x="230" y="29">0.21</text><text x="285" y="29">0.284</text><text x="345" y="29">0.25</text><text x="415" y="55">GND</text>
+<text x="174" y="100">D+</text><text x="285" y="100">D−</text><text x="407" y="110">0.2104</text><text x="236" y="149">L2 · GND</text></g>
+<g stroke="#4f7772" fill="none"><path d="M86 37v25M142 37v25M206 37v25M253 37v25M317 37v25M373 37v25" stroke-dasharray="2 2"/>
+<g marker-start="url(#a)" marker-end="url(#a)"><path d="M90 46h48"/><path d="M146 46h56"/><path d="M210 46h39"/><path d="M257 46h56"/><path d="M321 46h48"/><path d="M442 88v31"/></g></g></svg>
+<p>单位 mm，截面为示意。L1 共面差分、L2 地、带阻焊，<a href="https://tools.jlc.com/jlcTools/index.html#/impedanceCalculatenew">嘉立创阻抗工具</a>按图中参数反算 <strong>90.19 Ω</strong>。实际 Gerber 的 10 处直线截面，地铜间隙约 0.253 mm，线宽和线距符合设计值。</p>
+<table><thead><tr><th>文件核对</th><th>TX</th><th>RX</th></tr></thead><tbody><tr><td>原理图 / PCB 报错</td><td>0 / 0</td><td>0 / 0</td></tr><tr><td>Gerber 开路 / 短路</td><td>0 / 0</td><td>0 / 0</td></tr><tr><td>USB 和 I²S 信号过孔</td><td>0</td><td>0</td></tr><tr><td>阻焊开窗最小间距</td><td>0.149 mm</td><td>0.114 mm</td></tr><tr><td>底面锡膏开窗</td><td>0</td><td>0</td></tr></tbody></table>
+<p>两端天线各伸出板边 6.25 mm。上面结果仅指设计文件，阻抗、无线收音、静电及辐射性能待测。<a href="工程核对/">查看核对记录</a></p>
+</div>
+<div class="box"><div class="spread"><h3>拿到样板后逐项确认</h3><span id="progress">0 / 7</span></div>
+<div id="steps">
+<label><input type="checkbox">断电查短路，查插头、阴极、1 脚、模组边脚和天线方向。</label>
+<label><input type="checkbox">电池先空着。分别限流上电，检查输出、电流及异常温升，正常后再插电脑。</label>
+<label><input type="checkbox">手持端拨 ON，打开 06。先读 TX 地址，写 RX，再写 TX。两端都是 S3，由向导匹配固件。</label>
+<label><input type="checkbox">电脑能识别 A、B 两路录音和串口。试 USB-C 双方向、拔插和休眠恢复。</label>
+<label><input type="checkbox">从 04 预览起步。听写出字后单击 A 才回车。B 抢占 A，双击收音，三击切换 B。</label>
+<label><input type="checkbox">核对电池极性和规格后再接，测充电、拔线切换、低电量与持续通话温升。</label>
+<label><input type="checkbox">同样十句话与电脑麦对比。换供电、握法及路由器位置，听有无杂音、断续或漏首字。</label>
+</div><div class="rule"></div>
+<p><a href="../../烧录与试机.md">烧录与试机</a>　<a href="../../先看这个.md">按键操作</a>　<a href="../../validation/说明.md">软件测试</a></p>
+<p class="muted">勾选只作本页记录，不采集声音、不连接设备。页面不会替你下单或领取优惠券。</p></div>
+</div></section>
+<footer class="spread"><span>PTT60 · R1　2026-12-23　Gerber 定位图与 STEP 模型均在本地</span><a href="#layout">返回焊盘定位 ↑</a></footer>
+</main>
+<script src="三维装配/模型数据.js"></script>
+<script id="parts" type="application/json">{"TX":[{"ref":"U1","part":"ESP32-S3-WROOM-1-N8","value":"ESP32-S3-WROOM-1-N8","foot":"WIFIM-SMD_ESP32-S3-WROOM-1-N8","maker":"ESPRESSIF(乐鑫)","id":"C2913198","role":"无线主控，板载天线朝板外","kind":"手焊","side":"F","x":27.25,"y":10.2,"a":0,"pads":[["1","GND",18.349,1.245,1.501,0.899,1],["2","3V3",18.349,2.515,1.501,0.899,1],["3","EN",18.349,3.785,1.501,0.899,1],["4","CK_SRC",18.349,5.055,1.501,0.899,1],["5","WS_SRC",18.349,6.325,1.501,0.899,1],["6","SD",18.349,7.595,1.501,0.899,1],["7","",18.349,8.865,1.501,0.899,1],["8","",18.349,10.135,1.501,0.899,1],["9","",18.349,11.405,1.501,0.899,1],["10","",18.349,12.675,1.501,0.899,1],["11","",18.349,13.945,1.501,0.899,1],["12","",18.349,15.215,1.501,0.899,1],["13","DM",18.349,16.485,1.501,0.899,1],["14","DP",18.349,17.755,1.501,0.899,1],["15","",20.264,19.154,0.899,1.501,1],["16","",21.534,19.154,0.899,1.501,1],["17","",22.804,19.154,0.899,1.501,1],["18","",24.074,19.154,0.899,1.501,1],["19","",25.344,19.154,0.899,1.501,1],["20","",26.614,19.154,0.899,1.501,1],["21","",27.884,19.154,0.899,1.501,1],["22","",29.154,19.154,0.899,1.501,1],["23","",30.424,19.154,0.899,1.501,1],["24","",31.694,19.154,0.899,1.501,1],["25","REC",32.964,19.154,0.899,1.501,1],["26","",34.234,19.154,0.899,1.501,1],["27","BOOT",36.149,17.755,1.501,0.899,1],["28","",36.149,16.485,1.501,0.899,1],["29","",36.149,15.215,1.501,0.899,1],["30","",36.149,13.945,1.501,0.899,1],["31","",36.149,12.675,1.501,0.899,1],["32","",36.149,11.405,1.501,0.899,1],["33","",36.149,10.135,1.501,0.899,1],["34","",36.149,8.865,1.501,0.899,1],["35","",36.149,7.595,1.501,0.899,1],["36","",36.149,6.325,1.501,0.899,1],["37","",36.149,5.055,1.501,0.899,1],["38","KEY_B",36.149,3.785,1.501,0.899,1],["39","KEY_A",36.149,2.515,1.501,0.899,1],["40","GND",36.149,1.245,1.501,0.899,1],["41","GND",25.75,8.964,0.899,0.899,1],["41_2","GND",24.351,8.964,0.899,0.899,1],["41_3","GND",27.15,8.964,0.899,0.899,1],["41_4","GND",27.15,7.564,0.899,0.899,1],["41_5","GND",25.75,7.564,0.899,0.899,1],["41_6","GND",24.351,7.564,0.899,0.899,1],["41_7","GND",24.351,10.366,0.899,0.899,1],["41_8","GND",25.75,10.366,0.899,0.899,1],["41_9","GND",27.15,10.366,0.899,0.899,1]],"url":"https://item.szlcsc.com/3198296.html"},{"ref":"U2","part":"AP2112K-3.3TRG1","value":"AP2112K-3.3TRG1","foot":"SOT-25-5_L2.9-W1.6-P0.95-LS2.8-BL","maker":"DIODES(美台)","id":"C51118","role":"3.3 V 稳压","kind":"机贴","side":"F","x":29.0,"y":35.0,"a":180,"pads":[["4","",28.049,36.299,0.622,1.105,1],["5","3V3",29.949,36.299,0.622,1.105,1],["1","SYS",29.949,33.701,0.622,1.105,1],["2","GND",29.002,33.701,0.622,1.105,1],["3","RUN",28.049,33.701,0.622,1.105,1]],"url":"https://item.szlcsc.com/52131.html"},{"ref":"U3","part":"USBLC6-2SC6","value":"USBLC6-2SC6","foot":"SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BL","maker":"ST(意法半导体)","id":"C7519","role":"USB 数据线静电保护","kind":"机贴","side":"F","x":18,"y":42.35,"a":0,"pads":[["1","USB_N",17.051,43.5,0.531,1.072,1],["2","GND",18.001,43.5,0.531,1.072,1],["3","USB_P",18.951,43.5,0.531,1.072,1],["4","USB_P",18.951,41.201,0.531,1.072,1],["5","VBUS",18.001,41.201,0.531,1.072,1],["6","USB_N",17.051,41.201,0.531,1.072,1]],"url":"https://item.szlcsc.com/7996.html"},{"ref":"U4","part":"MCP73831T-2ACI/OT","value":"MCP73831T-2ACI/OT","foot":"SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BL","maker":"MICROCHIP(美国微芯)","id":"C424093","role":"单节 4.2 V 充电","kind":"机贴","side":"F","x":6.35,"y":43.7,"a":0,"pads":[["1","STAT",5.4,44.854,0.49,1.158,1],["2","GND",6.35,44.854,0.49,1.158,1],["3","BAT",7.3,44.854,0.49,1.158,1],["4","VBUS",7.3,42.547,0.49,1.176,1],["5","PROG",5.4,42.547,0.49,1.176,1]],"url":"https://item.szlcsc.com/417116.html"},{"ref":"J1","part":"TYPE-C-31-M-12","value":"TYPE-C-31-M-12","foot":"USB-C_SMD-TYPE-C-31-M-12_1","maker":"韩国韩荣","id":"C165948","role":"USB-C 充电与程序下载","kind":"机贴","side":"F","x":18,"y":48.95,"a":0,"pads":[["B8","",16.251,46.477,0.3,1.3,1],["A5","CC1",16.751,46.477,0.3,1.3,1],["B7","USB_N",17.249,46.477,0.3,1.3,1],["A6","USB_P",17.75,46.477,0.3,1.3,1],["A7","USB_N",18.25,46.477,0.3,1.3,1],["B6","USB_P",18.75,46.477,0.3,1.3,1],["A8","",19.251,46.477,0.3,1.3,1],["B5","CC2",19.751,46.477,0.3,1.3,1],["A1B12","GND",14.8,46.476,0.6,1.3,1],["B1A12","GND",21.2,46.476,0.6,1.3,1],["B4A9","VBUS",20.4,46.476,0.6,1.3,1],["A4B9","VBUS",15.6,46.476,0.6,1.3,1],["2","GND",22.324,51.425,1.199,1.801,0],["1","GND",22.324,47.244,1.199,1.999,0],["4","GND",13.675,47.244,1.199,1.999,0],["3","GND",13.675,51.425,1.199,1.801,0]],"url":"https://item.szlcsc.com/177331.html"},{"ref":"J2","part":"不装排针","value":"2.54 mm 焊线孔","foot":"HDR-TH_6P-P2.54-V_Z-211-0611-0021-001","maker":"","id":"","role":"麦克风焊线孔","kind":"留孔","side":"F","x":1.9,"y":15.95,"a":270,"pads":[["1","MIC_V",1.9,9.601,1.801,1.801,0],["2","GND",1.9,12.141,1.801,1.801,0],["3","BCLK",1.9,14.681,1.801,1.801,0],["4","WS",1.9,17.221,1.801,1.801,0],["5","SD",1.9,19.761,1.801,1.801,0],["6","GND",1.9,22.301,1.801,1.801,0]],"url":""},{"ref":"J3","part":"不装排针","value":"2.54 mm 焊线孔","foot":"HDR-TH_2P-P2.54-V-M-1","maker":"","id":"","role":"电池焊线孔","kind":"留孔","side":"F","x":37.1,"y":25.32,"a":270,"pads":[["2","GND",37.099,26.591,1.801,1.801,0],["1","BAT",37.099,24.051,1.801,1.801,0]],"url":""},{"ref":"Q1","part":"AO3401A","value":"AO3401A","foot":"SOT-23_L2.9-W1.3-P1.90-LS2.4-BR","maker":"AOS","id":"C15127","role":"电池供电 P 沟道 MOS 管","kind":"机贴","side":"F","x":27.2,"y":41,"a":180,"pads":[["2","SYS",26.05,41.951,1.001,0.599,1],["3","BAT",28.349,41.001,1.001,0.599,1],["1","VBUS",26.05,40.051,1.001,0.599,1]],"url":"https://item.szlcsc.com/15801.html"},{"ref":"D1","part":"SS14","value":"SS14","foot":"SMA_L4.2-W2.6-LS5.0-RD_1","maker":"MDD(辰达半导体)","id":"C2480","role":"USB 供电肖特基二极管","kind":"机贴","side":"F","x":28.05,"y":45.25,"a":180,"pads":[["2","VBUS",26.086,45.25,1.519,1.679,1],["1","SYS",30.015,45.25,1.519,1.679,1]],"url":"https://item.szlcsc.com/2857.html"},{"ref":"D2","part":"19-213/Y2C-CQ2R2L/3T(CY)","value":"19-213/Y2C-CQ2R2L/3T(CY)","foot":"LED0603-RD-YELLOW","maker":"EVERLIGHT(亿光)","id":"C72038","role":"黄灯，充电","kind":"机贴","side":"F","x":3.7,"y":45.6,"a":270,"pads":[["1","STAT",3.696,44.8,0.8,0.8,1],["2","LED_Y",3.703,46.401,0.8,0.8,1]],"url":"https://so.szlcsc.com/global.html?k=C72038"},{"ref":"D3","part":"19-217/GHC-YR1S2/3T","value":"19-217/GHC-YR1S2/3T","foot":"LED0603-RD","maker":"EVERLIGHT(亿光)","id":"C72043","role":"绿灯，收音","kind":"机贴","side":"F","x":25.8,"y":21.7,"a":0,"pads":[["2","LED_G",26.548,21.699,0.8,0.8,1],["1","GND",25.052,21.699,0.8,0.8,1]],"url":"https://so.szlcsc.com/global.html?k=C72043"},{"ref":"SW1","part":"TS-1187A-B-A-B","value":"TS-1187A-B-A-B","foot":"SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5","maker":"XKB Connection(中国星坤)","id":"C318884","role":"复位 RST","kind":"手焊","side":"B","x":6.3,"y":28,"a":0,"pads":[["1","EN",3.3,29.85,1.001,0.749,2],["2","EN",9.299,29.85,1.001,0.749,2],["3","GND",3.3,26.149,1.001,0.749,2],["4","GND",9.299,26.149,1.001,0.749,2]],"url":"https://item.szlcsc.com/299976.html"},{"ref":"SW2","part":"TS-1187A-B-A-B","value":"TS-1187A-B-A-B","foot":"SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5","maker":"XKB Connection(中国星坤)","id":"C318884","role":"下载 BOOT","kind":"手焊","side":"B","x":30.8,"y":24.1,"a":0,"pads":[["1","BOOT",27.8,25.949,1.001,0.749,2],["2","BOOT",33.8,25.949,1.001,0.749,2],["3","GND",27.8,22.25,1.001,0.749,2],["4","GND",33.8,22.25,1.001,0.749,2]],"url":"https://item.szlcsc.com/299976.html"},{"ref":"SW3","part":"B3S-1000P","value":"B3S-1000P","foot":"KEY-SMD_4P-L6.6-W6.0-P4.50-LS9.0-BR","maker":"OMRON(欧姆龙)","id":"C180420","role":"上键 A","kind":"手焊","side":"B","x":18,"y":18.8,"a":0,"pads":[["1","KEY_A",21.976,16.551,1.549,1.41,2],["3","GND",21.976,21.049,1.549,1.41,2],["2","KEY_A",14.026,16.551,1.549,1.41,2],["4","GND",14.026,21.049,1.549,1.41,2]],"url":"https://item.szlcsc.com/191815.html"},{"ref":"SW4","part":"B3S-1000P","value":"B3S-1000P","foot":"KEY-SMD_4P-L6.6-W6.0-P4.50-LS9.0-BR","maker":"OMRON(欧姆龙)","id":"C180420","role":"下键 B","kind":"手焊","side":"B","x":18,"y":37.8,"a":0,"pads":[["1","KEY_B",21.976,35.55,1.549,1.41,2],["3","GND",21.976,40.051,1.549,1.41,2],["2","KEY_B",14.026,35.55,1.549,1.41,2],["4","GND",14.026,40.051,1.549,1.41,2]],"url":"https://item.szlcsc.com/191815.html"},{"ref":"SW5","part":"MSK12C02","value":"MSK12C02","foot":"SW-TH_MSK12C02","maker":"SHOU HAN(首韩)","id":"C431540","role":"手持端电源开关","kind":"手焊","side":"F","x":36.6,"y":33,"a":90,"pads":[["4","GND",35.999,29.4,0.701,1.199,1],["4_2","GND",38.301,29.4,0.701,1.199,1],["4_3","GND",38.301,36.599,0.701,1.199,1],["4_4","GND",35.999,36.599,0.701,1.199,1],["3","SYS",34.9,30.749,1.524,0.599,1],["2","RUN",34.9,32.25,1.524,0.599,1],["1","",34.9,35.25,1.524,0.599,1]],"url":"https://item.szlcsc.com/427897.html"},{"ref":"R1","part":"0603WAF220JT5E","value":"22Ω","foot":"R0603","maker":"UNI-ROYAL(厚声)","id":"C23345","role":"USB D− 源端串阻","kind":"机贴","side":"F","x":16.05,"y":20.65,"a":270,"pads":[["2","USB_N",16.05,21.405,0.864,0.808,1],["1","DM",16.05,19.896,0.864,0.808,1]],"url":"https://so.szlcsc.com/global.html?k=C23345"},{"ref":"R2","part":"0603WAF220JT5E","value":"22Ω","foot":"R0603","maker":"UNI-ROYAL(厚声)","id":"C23345","role":"USB D+ 源端串阻","kind":"机贴","side":"F","x":17.45,"y":20.65,"a":270,"pads":[["2","USB_P",17.45,21.405,0.864,0.808,1],["1","DP",17.45,19.896,0.864,0.808,1]],"url":"https://so.szlcsc.com/global.html?k=C23345"},{"ref":"R3","part":"0603WAF1002T5E","value":"10kΩ","foot":"R0603","maker":"UNI-ROYAL(厚声)","id":"C25804","role":"EN 上拉","kind":"机贴","side":"F","x":11.7,"y":2.6,"a":0,"pads":[["2","EN",12.454,2.601,0.808,0.864,1],["1","3V3",10.947,2.601,0.808,0.864,1]],"url":"https://item.szlcsc.com/26547.html"},{"ref":"R4","part":"0603WAF1002T5E","value":"10kΩ","foot":"R0603","maker":"UNI-ROYAL(厚声)","id":"C25804","role":"BOOT 上拉","kind":"机贴","side":"F","x":35.1,"y":21.7,"a":180,"pads":[["2","BOOT",34.346,21.699,0.808,0.864,1],["1","3V3",35.852,21.699,0.808,0.864,1]],"url":"https://item.szlcsc.com/26547.html"},{"ref":"R5","part":"0603WAF1002T5E","value":"10kΩ","foot":"R0603","maker":"UNI-ROYAL(厚声)","id":"C25804","role":"按键 A 上拉","kind":"机贴","side":"F","x":12.3,"y":18.64,"a":90,"pads":[["2","KEY_A",12.301,17.887,0.864,0.808,1],["1","3V3",12.301,19.393,0.864,0.808,1]],"url":"https://item.szlcsc.com/26547.html"},{"ref":"R6","part":"0603WAF1002T5E","value":"10kΩ","foot":"R0603","maker":"UNI-ROYAL(厚声)","id":"C25804","role":"按键 B 上拉","kind":"机贴","side":"F","x":22.5,"y":31.55,"a":270,"pads":[["2","KEY_B",22.499,32.304,0.864,0.808,1],["1","3V3",22.499,30.797,0.864,0.808,1]],"url":"https://item.szlcsc.com/26547.html"},{"ref":"R7","part":"0603WAF1003T5E","value":"100kΩ","foot":"R0603","maker":"UNI-ROYAL(厚声)","id":"C25803","role":"麦克风 SD 下拉","kind":"机贴","side":"F","x":4.5,"y":20.0,"a":270,"pads":[["2","GND",4.501,20.754,0.864,0.808,1],["1","SD",4.501,19.246,0.864,0.808,1]],"url":"https://item.szlcsc.com/26546.html"},{"ref":"R8","part":"0603WAF1002T5E","value":"10kΩ","foot":"R0603","maker":"UNI-ROYAL(厚声)","id":"C25804","role":"充电电流设定","kind":"机贴","side":"F","x":4,"y":40.95,"a":90,"pads":[["2","GND",4.0,40.196,0.864,0.808,1],["1","PROG",4.0,41.704,0.864,0.808,1]],"url":"https://item.szlcsc.com/26547.html"},{"ref":"R9","part":"0603WAF2201T5E","value":"2.2kΩ","foot":"R0603","maker":"UNI-ROYAL(厚声)","id":"C4190","role":"VBUS 放电及栅极下拉","kind":"机贴","side":"F","x":22.45,"y":40.35,"a":270,"pads":[["2","GND",22.451,41.102,0.864,0.808,1],["1","VBUS",22.451,39.596,0.864,0.808,1]],"url":"https://item.szlcsc.com/4597.html"},{"ref":"R10","part":"0603WAF2201T5E","value":"2.2kΩ","foot":"R0603","maker":"UNI-ROYAL(厚声)","id":"C4190","role":"充电指示灯限流","kind":"机贴","side":"F","x":3.8,"y":48.5,"a":270,"pads":[["2","VBUS",3.8,49.253,0.864,0.808,1],["1","LED_Y",3.8,47.747,0.864,0.808,1]],"url":"https://item.szlcsc.com/4597.html"},{"ref":"R11","part":"0603WAF5101T5E","value":"5.1kΩ","foot":"R0603","maker":"UNI-ROYAL(厚声)","id":"C23186","role":"USB-C CC1 下拉","kind":"机贴","side":"F","x":12.4,"y":44.9,"a":180,"pads":[["2","GND",11.646,44.9,0.808,0.864,1],["1","CC1",13.152,44.9,0.808,0.864,1]],"url":"https://item.szlcsc.com/23913.html"},{"ref":"R12","part":"0603WAF5101T5E","value":"5.1kΩ","foot":"R0603","maker":"UNI-ROYAL(厚声)","id":"C23186","role":"USB-C CC2 下拉","kind":"机贴","side":"F","x":23.05,"y":43.9,"a":0,"pads":[["2","GND",23.802,43.899,0.808,0.864,1],["1","CC2",22.296,43.899,0.808,0.864,1]],"url":"https://item.szlcsc.com/23913.html"},{"ref":"R13","part":"0603WAF1001T5E","value":"1kΩ","foot":"R0603","maker":"UNI-ROYAL(厚声)","id":"C21190","role":"收音指示灯限流","kind":"机贴","side":"F","x":29.2,"y":21.7,"a":0,"pads":[["2","REC",29.954,21.699,0.808,0.864,1],["1","LED_G",28.445,21.699,0.808,0.864,1]],"url":"https://item.szlcsc.com/21904.html"},{"ref":"R14","part":"0603WAF1003T5E","value":"100kΩ","foot":"R0603","maker":"UNI-ROYAL(厚声)","id":"C25803","role":"稳压使能下拉","kind":"机贴","side":"F","x":26.2,"y":33.45,"a":270,"pads":[["2","GND",26.2,34.204,0.864,0.808,1],["1","RUN",26.2,32.697,0.864,0.808,1]],"url":"https://item.szlcsc.com/26546.html"},{"ref":"R15","part":"0603WAF220JT5E","value":"22Ω","foot":"R0603","maker":"UNI-ROYAL(厚声)","id":"C23345","role":"I²S 位时钟源端串阻","kind":"机贴","side":"F","x":14.4,"y":6.2,"a":0,"pads":[["2","CK_SRC",15.154,6.2,0.808,0.864,1],["1","BCLK",13.647,6.2,0.808,0.864,1]],"url":"https://so.szlcsc.com/global.html?k=C23345"},{"ref":"R16","part":"0603WAF220JT5E","value":"22Ω","foot":"R0603","maker":"UNI-ROYAL(厚声)","id":"C23345","role":"I²S 帧同步源端串阻","kind":"机贴","side":"F","x":14.4,"y":7.88,"a":0,"pads":[["2","WS_SRC",15.154,7.879,0.808,0.864,1],["1","WS",13.647,7.879,0.808,0.864,1]],"url":"https://so.szlcsc.com/global.html?k=C23345"},{"ref":"R17","part":"0603WAF220JT5E","value":"22Ω","foot":"R0603","maker":"UNI-ROYAL(厚声)","id":"C23345","role":"麦克风供电滤波","kind":"机贴","side":"F","x":4.6,"y":7.8,"a":0,"pads":[["2","3V3",5.354,7.8,0.808,0.864,1],["1","MIC_V",3.846,7.8,0.808,0.864,1]],"url":"https://so.szlcsc.com/global.html?k=C23345"},{"ref":"C1","part":"CL10A105KB8NNNC","value":"1uF","foot":"C0603","maker":"SAMSUNG(三星)","id":"C15849","role":"上电复位延时","kind":"机贴","side":"F","x":11.7,"y":4.45,"a":180,"pads":[["2","GND",11.001,4.45,0.8,0.899,1],["1","EN",12.4,4.45,0.8,0.899,1]],"url":"https://item.szlcsc.com/16531.html"},{"ref":"C2","part":"CC0603KRX7R9BB104","value":"100nF","foot":"C0603","maker":"YAGEO(国巨)","id":"C14663","role":"主控高频去耦","kind":"机贴","side":"F","x":15.58,"y":2.8,"a":180,"pads":[["2","GND",14.879,2.799,0.8,0.899,1],["1","3V3",16.279,2.799,0.8,0.899,1]],"url":"https://item.szlcsc.com/15331.html"},{"ref":"C3","part":"CL21A226MAQNNNE","value":"22uF","foot":"C0805","maker":"SAMSUNG(三星)","id":"C45783","role":"主控电源储能","kind":"机贴","side":"F","x":15.58,"y":1.18,"a":180,"pads":[["2","GND",14.58,1.181,1.41,1.349,1],["1","3V3",16.581,1.181,1.41,1.349,1]],"url":"https://item.szlcsc.com/46786.html"},{"ref":"C4","part":"CL10A475KO8NNNC","value":"4.7uF","foot":"C0603","maker":"SAMSUNG(三星)","id":"C19666","role":"稳压输入旁路","kind":"机贴","side":"F","x":32.45,"y":33.45,"a":270,"pads":[["2","GND",32.451,34.15,0.899,0.8,1],["1","SYS",32.451,32.751,0.899,0.8,1]],"url":"https://item.szlcsc.com/20375.html"},{"ref":"C5","part":"CL10A106MA8NRNC","value":"10uF","foot":"C0603","maker":"SAMSUNG(三星)","id":"C96446","role":"稳压输出旁路","kind":"机贴","side":"F","x":32.45,"y":36.45,"a":90,"pads":[["2","GND",32.451,35.751,0.899,0.8,1],["1","3V3",32.451,37.15,0.899,0.8,1]],"url":"https://item.szlcsc.com/97651.html"},{"ref":"C6","part":"CC0603KRX7R9BB104","value":"100nF","foot":"C0603","maker":"YAGEO(国巨)","id":"C14663","role":"麦克风电源高频旁路","kind":"机贴","side":"F","x":4.6,"y":9.6,"a":0,"pads":[["2","GND",5.301,9.601,0.8,0.899,1],["1","MIC_V",3.899,9.601,0.8,0.899,1]],"url":"https://item.szlcsc.com/15331.html"},{"ref":"C7","part":"CL10A475KO8NNNC","value":"4.7uF","foot":"C0603","maker":"SAMSUNG(三星)","id":"C19666","role":"充电输入旁路","kind":"机贴","side":"F","x":8.7,"y":42.45,"a":90,"pads":[["2","GND",8.7,41.75,0.899,0.8,1],["1","VBUS",8.7,43.15,0.899,0.8,1]],"url":"https://item.szlcsc.com/20375.html"},{"ref":"C8","part":"CL10A106MA8NRNC","value":"10uF","foot":"C0603","maker":"SAMSUNG(三星)","id":"C96446","role":"电池端旁路","kind":"机贴","side":"F","x":8.7,"y":45.3,"a":90,"pads":[["2","GND",8.7,44.6,0.899,0.8,1],["1","BAT",8.7,45.999,0.899,0.8,1]],"url":"https://item.szlcsc.com/97651.html"},{"ref":"C9","part":"CL10A105KB8NNNC","value":"1uF","foot":"C0603","maker":"SAMSUNG(三星)","id":"C15849","role":"麦克风电源局部储能","kind":"机贴","side":"F","x":4.6,"y":11.35,"a":0,"pads":[["2","GND",5.301,11.351,0.8,0.899,1],["1","MIC_V",3.899,11.351,0.8,0.899,1]],"url":"https://item.szlcsc.com/16531.html"}],"RX":[{"ref":"U1","part":"ESP32-S3-WROOM-1-N8","value":"ESP32-S3-WROOM-1-N8","foot":"WIFIM-SMD_ESP32-S3-WROOM-1-N8","maker":"ESPRESSIF(乐鑫)","id":"C2913198","role":"无线主控，板载天线朝板外","kind":"手焊","side":"F","x":13.6,"y":10.2,"a":0,"pads":[["1","GND",4.699,1.245,1.501,0.899,1],["2","3V3",4.699,2.515,1.501,0.899,1],["3","EN",4.699,3.785,1.501,0.899,1],["4","",4.699,5.055,1.501,0.899,1],["5","",4.699,6.325,1.501,0.899,1],["6","",4.699,7.595,1.501,0.899,1],["7","",4.699,8.865,1.501,0.899,1],["8","",4.699,10.135,1.501,0.899,1],["9","",4.699,11.405,1.501,0.899,1],["10","",4.699,12.675,1.501,0.899,1],["11","",4.699,13.945,1.501,0.899,1],["12","",4.699,15.215,1.501,0.899,1],["13","DM",4.699,16.485,1.501,0.899,1],["14","DP",4.699,17.755,1.501,0.899,1],["15","",6.614,19.154,0.899,1.501,1],["16","",7.884,19.154,0.899,1.501,1],["17","",9.154,19.154,0.899,1.501,1],["18","",10.424,19.154,0.899,1.501,1],["19","",11.694,19.154,0.899,1.501,1],["20","",12.964,19.154,0.899,1.501,1],["21","",14.234,19.154,0.899,1.501,1],["22","",15.504,19.154,0.899,1.501,1],["23","",16.774,19.154,0.899,1.501,1],["24","",18.044,19.154,0.899,1.501,1],["25","",19.314,19.154,0.899,1.501,1],["26","",20.584,19.154,0.899,1.501,1],["27","BOOT",22.499,17.755,1.501,0.899,1],["28","",22.499,16.485,1.501,0.899,1],["29","",22.499,15.215,1.501,0.899,1],["30","",22.499,13.945,1.501,0.899,1],["31","",22.499,12.675,1.501,0.899,1],["32","",22.499,11.405,1.501,0.899,1],["33","",22.499,10.135,1.501,0.899,1],["34","",22.499,8.865,1.501,0.899,1],["35","",22.499,7.595,1.501,0.899,1],["36","",22.499,6.325,1.501,0.899,1],["37","",22.499,5.055,1.501,0.899,1],["38","",22.499,3.785,1.501,0.899,1],["39","",22.499,2.515,1.501,0.899,1],["40","GND",22.499,1.245,1.501,0.899,1],["41","GND",12.101,8.964,0.899,0.899,1],["41_2","GND",10.701,8.964,0.899,0.899,1],["41_3","GND",13.5,8.964,0.899,0.899,1],["41_4","GND",13.5,7.564,0.899,0.899,1],["41_5","GND",12.101,7.564,0.899,0.899,1],["41_6","GND",10.701,7.564,0.899,0.899,1],["41_7","GND",10.701,10.366,0.899,0.899,1],["41_8","GND",12.101,10.366,0.899,0.899,1],["41_9","GND",13.5,10.366,0.899,0.899,1]],"url":"https://item.szlcsc.com/3198296.html"},{"ref":"U2","part":"AP2112K-3.3TRG1","value":"AP2112K-3.3TRG1","foot":"SOT-25-5_L2.9-W1.6-P0.95-LS2.8-BL","maker":"DIODES(美台)","id":"C51118","role":"3.3 V 稳压","kind":"机贴","side":"F","x":19.6,"y":26,"a":0,"pads":[["4","",20.549,24.699,0.622,1.105,1],["5","3V3",18.651,24.699,0.622,1.105,1],["1","VBUS",18.651,27.3,0.622,1.105,1],["2","GND",19.599,27.3,0.622,1.105,1],["3","VBUS",20.549,27.3,0.622,1.105,1]],"url":"https://item.szlcsc.com/52131.html"},{"ref":"U3","part":"USBLC6-2SC6","value":"USBLC6-2SC6","foot":"SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BL","maker":"ST(意法半导体)","id":"C7519","role":"USB 数据线静电保护","kind":"机贴","side":"F","x":12,"y":28.05,"a":0,"pads":[["1","USB_P",11.049,29.2,0.531,1.072,1],["2","GND",11.999,29.2,0.531,1.072,1],["3","USB_N",12.949,29.2,0.531,1.072,1],["4","USB_N",12.949,26.901,0.531,1.072,1],["5","VBUS",11.999,26.901,0.531,1.072,1],["6","USB_P",11.049,26.901,0.531,1.072,1]],"url":"https://item.szlcsc.com/7996.html"},{"ref":"J1","part":"480370001","value":"480370001","foot":"USB-A-TH_48037-0001","maker":"MOLEX","id":"C136455","role":"USB-A 公头，直接插电脑","kind":"手焊","side":"F","x":12,"y":33.2,"a":0,"pads":[["1","VBUS",15.499,32.149,1.6,1.6,0],["2","USB_N",13.0,32.149,1.6,1.6,0],["3","USB_P",11.001,32.149,1.6,1.6,0],["4","GND",8.501,32.149,1.6,1.6,0],["5","GND",6.299,34.249,1.999,3.5,0],["6","GND",17.701,34.249,1.999,3.5,0]],"url":"https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/480/48037/480370001_sd.pdf"},{"ref":"SW1","part":"TS-1187A-B-A-B","value":"TS-1187A-B-A-B","foot":"SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5","maker":"XKB Connection(中国星坤)","id":"C318884","role":"复位 RST","kind":"手焊","side":"B","x":6,"y":18.4,"a":0,"pads":[["1","EN",3.0,20.249,1.001,0.749,2],["2","EN",8.999,20.249,1.001,0.749,2],["3","GND",3.0,16.551,1.001,0.749,2],["4","GND",8.999,16.551,1.001,0.749,2]],"url":"https://item.szlcsc.com/299976.html"},{"ref":"SW2","part":"TS-1187A-B-A-B","value":"TS-1187A-B-A-B","foot":"SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5","maker":"XKB Connection(中国星坤)","id":"C318884","role":"下载 BOOT","kind":"手焊","side":"B","x":18,"y":18.4,"a":0,"pads":[["1","BOOT",15.001,20.249,1.001,0.749,2],["2","BOOT",21.001,20.249,1.001,0.749,2],["3","GND",15.001,16.551,1.001,0.749,2],["4","GND",21.001,16.551,1.001,0.749,2]],"url":"https://item.szlcsc.com/299976.html"},{"ref":"R1","part":"0603WAF220JT5E","value":"22Ω","foot":"R0603","maker":"UNI-ROYAL(厚声)","id":"C23345","role":"USB D− 源端串阻","kind":"机贴","side":"F","x":5.85,"y":22.18,"a":270,"pads":[["2","USB_N",5.85,22.934,0.864,0.808,1],["1","DM",5.85,21.427,0.864,0.808,1]],"url":"https://so.szlcsc.com/global.html?k=C23345"},{"ref":"R2","part":"0603WAF220JT5E","value":"22Ω","foot":"R0603","maker":"UNI-ROYAL(厚声)","id":"C23345","role":"USB D+ 源端串阻","kind":"机贴","side":"F","x":4.45,"y":22.18,"a":270,"pads":[["2","USB_P",4.45,22.934,0.864,0.808,1],["1","DP",4.45,21.427,0.864,0.808,1]],"url":"https://so.szlcsc.com/global.html?k=C23345"},{"ref":"R3","part":"0603WAF1002T5E","value":"10kΩ","foot":"R0603","maker":"UNI-ROYAL(厚声)","id":"C25804","role":"EN 上拉","kind":"机贴","side":"F","x":1.95,"y":6.2,"a":0,"pads":[["2","EN",2.703,6.2,0.808,0.864,1],["1","3V3",1.196,6.2,0.808,0.864,1]],"url":"https://item.szlcsc.com/26547.html"},{"ref":"R4","part":"0603WAF1002T5E","value":"10kΩ","foot":"R0603","maker":"UNI-ROYAL(厚声)","id":"C25804","role":"BOOT 上拉","kind":"机贴","side":"F","x":21.1,"y":21.85,"a":180,"pads":[["2","BOOT",20.345,21.849,0.808,0.864,1],["1","3V3",21.854,21.849,0.808,0.864,1]],"url":"https://item.szlcsc.com/26547.html"},{"ref":"C1","part":"CL10A105KB8NNNC","value":"1uF","foot":"C0603","maker":"SAMSUNG(三星)","id":"C15849","role":"上电复位延时","kind":"机贴","side":"F","x":1.95,"y":4.6,"a":180,"pads":[["2","GND",1.25,4.6,0.8,0.899,1],["1","EN",2.649,4.6,0.8,0.899,1]],"url":"https://item.szlcsc.com/16531.html"},{"ref":"C2","part":"CC0603KRX7R9BB104","value":"100nF","foot":"C0603","maker":"YAGEO(国巨)","id":"C14663","role":"主控高频去耦","kind":"机贴","side":"F","x":1.95,"y":2.9,"a":180,"pads":[["2","GND",1.25,2.901,0.8,0.899,1],["1","3V3",2.649,2.901,0.8,0.899,1]],"url":"https://item.szlcsc.com/15331.html"},{"ref":"C3","part":"CL21A226MAQNNNE","value":"22uF","foot":"C0805","maker":"SAMSUNG(三星)","id":"C45783","role":"主控电源储能","kind":"机贴","side":"F","x":2.03,"y":1.18,"a":180,"pads":[["2","GND",1.031,1.181,1.41,1.349,1],["1","3V3",3.03,1.181,1.41,1.349,1]],"url":"https://item.szlcsc.com/46786.html"},{"ref":"C4","part":"CL10A475KO8NNNC","value":"4.7uF","foot":"C0603","maker":"SAMSUNG(三星)","id":"C19666","role":"稳压输入旁路","kind":"机贴","side":"F","x":16.9,"y":27.1,"a":270,"pads":[["2","GND",16.901,27.8,0.899,0.8,1],["1","VBUS",16.901,26.401,0.899,0.8,1]],"url":"https://item.szlcsc.com/20375.html"},{"ref":"C5","part":"CL10A106MA8NRNC","value":"10uF","foot":"C0603","maker":"SAMSUNG(三星)","id":"C96446","role":"稳压输出旁路","kind":"机贴","side":"F","x":16.9,"y":24.1,"a":270,"pads":[["2","GND",16.901,24.801,0.899,0.8,1],["1","3V3",16.901,23.401,0.899,0.8,1]],"url":"https://item.szlcsc.com/97651.html"}]}</script>
+<script>'use strict';
+const $=id=>document.getElementById(id),$$=q=>Array.from(document.querySelectorAll(q));
+const db=JSON.parse($('parts').textContent);
+const types={TX:{label:'手持端',w:39,h:53,initial:'J2',solder:34,manual:6},RX:{label:'接收器',w:24,h:37,initial:'J1',solder:11,manual:4}};
+const state={t:'TX',side:'F',view:'map',r:'J2',pin:'',extra:true};
+const board=()=>types[state.t],rows=()=>db[state.t],get=r=>rows().find(m=>m.ref===r),cur=()=>get(state.r);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const project=()=>'PTT60-'+state.t+'-R1';
+const mirror=x=>state.side==='B'?board().w-x:x;
+const sideName=side=>side==='F'?'顶面':'底面';
+function mark(selector,key,val){for(const b of $$(selector)) b.setAttribute('aria-pressed',String(b.dataset[key]===val))}
+function textButton(label,dataset,attr={}){
+ const b=document.createElement('button');b.type='button';b.textContent=label;Object.assign(b.dataset,dataset);Object.assign(b,attr);return b;
+}
+function note(r){
+ const tx=state.t==='TX';
+ const notes={U1:'带板载天线的 N8 版，天线向上悬出板边 6.25 mm。先固定对角，再焊外围引脚。中心接地焊盘未开钢网。',
+ U2:'1 脚为输入，5 脚为 3V3 输出。测量时可从相邻旁路电容取点。',
+ U3:'接口附近的 USB 静电保护器，2 脚接地，5 脚接 VBUS。核对 1 脚位置。',
+ U4:'充电芯片。4 脚接 VBUS，3 脚接电池正，5 脚接设定电流的 R8。',
+ J1:tx?'开口朝下。正反两组数据触点必须都能通信。确认固定脚焊牢，检查相邻细脚无短接。':'插头朝下。左起 4 地、3 D+、2 D−、1 电源。先试装两个固定脚，能平贴再焊。',
+ J2:'从方孔 1 开始向下。1 接 VDD，2 接 GND，3 接 SCK，4 接 WS，5 接 SD，6 接 L/R。按模块标识接线。',
+ J3:'上方 1 方孔接电池正，下方 2 圆孔接负。只接带保护的 1S 电池，先用表核对正负。',
+ SW1:'SW1 复位。按住 SW2 时点按此键，再松开 SW2，进入下载模式。',SW2:'下载键。上电或复位期间拉低 BOOT，启动后松开。',
+ SW3:'靠近麦克风的上键，GPIO1。按住说话，松手出字，再单击发送。',SW4:'靠近 USB-C 的下键，GPIO2。优先于 A，双击连续收音，三击切换 Skydive。',
+ SW5:'滑柄朝板外。2、3 脚导通时开机。OFF 仍会充电，检修时断开两个电源。',
+ D1:'带色环的阴极为 1 脚，朝右接 SYS。2 脚接 VBUS。',D2:'1 脚为阴极，朝上接充电状态脚 STAT。',D3:'1 脚为阴极，朝左接 GND。GPIO48 经 R13 驱动。',
+ Q1:'1 脚栅极接 VBUS，2 脚源极接 SYS，3 脚漏极接 BAT。注意体二极管方向。',
+ R8:'10 kΩ 对应标称约 100 mA。首件实测电流与温升。',R17:'从 3V3 给麦克风供电。和 C6、C9 一起滤波，模块仍需本地去耦。'};
+ return notes[r]||'查看网络与对应焊盘。机贴前核对型号、封装和坐标。';
+}
+function filtered(){
+ const q=$('filter').value.trim().toUpperCase();
+ return rows().filter(r=>!q||[r.ref,r.part,r.id,r.value,r.maker,r.role,r.kind,r.foot,sideName(r.side),...r.pads.map(p=>p[1])].join(' ').toUpperCase().includes(q));
+}
+function renderKeys(){
+ const list=filtered();$('keys').replaceChildren();
+ for(const [name,tag] of [['手焊','manual'],['留孔','wire'],['机贴','smt']]){
+  const parts=list.filter(x=>x.kind===name);if(!parts.length)continue;
+  const line=document.createElement('div'),title=document.createElement('span'),gr=document.createElement('div');
+  line.className='group';title.textContent=name+' '+parts.length;title.className='muted small';gr.className='keylist';
+  for(const x of parts){
+   let b=textButton(x.ref,{ref:x.ref,kind:tag},{title:sideName(x.side)+' · '+x.role+' · '+x.value});b.setAttribute('aria-pressed',String(x.ref===state.r));b.onclick=()=>select(x.ref);gr.appendChild(b);
+  }
+  line.append(title,gr);$('keys').appendChild(line);
+ }
+ if(!list.length)$('keys').textContent='这块板上没有匹配项。清空搜索框可恢复全部位号。';
+}
+function showDetails(){
+ const r=cur();let pins=r.pads.filter(p=>!p[0].includes('_') && (p[1]||!r.ref.startsWith('U1'))).sort((a,b)=>a[0].localeCompare(b[0],'zh-CN',{numeric:true}));
+ let ident=r.id?'<a href="'+esc(r.url)+'" target="_blank" rel="noopener noreferrer" title="打开器件资料">'+esc(r.id)+' ↗</a>':'只焊软线';
+ let val=r.part===r.value?r.part:r.value+' · '+r.part;
+ $('info').innerHTML='<div class="spread"><h3><span class="mono">'+r.ref+'</span>'+esc(r.role)+'</h3><div>'+ident+'</div></div><div class="part">'+esc(val)+'</div><div class="small muted">'+sideName(r.side)+' · '+r.kind+'　'+(r.kind==='机贴'?'CPL '+r.a+'°　':'')+'X '+r.x.toFixed(2)+'　Y '+r.y.toFixed(2)+' mm　<span title="X 向右，Y 向下。底面图左右翻转。">顶面左上基准</span></div><div id="notes">'+esc(note(r.ref))+'</div><div id="pinlist" class="pinbar"></div><div id="fit"></div>';
+ for(const [p,n,x,y] of pins){
+  const b=textButton('',{p},{title:'X '+x+'   Y '+y+' mm'});b.className='pin'+(r.ref==='J3'&&p==='1'?' warn':'');
+  let label=(r.ref==='J3'?(p==='1'?'BAT+':'BAT−'):(n||'NC'));
+  b.innerHTML='<b>'+esc(p)+'</b>'+esc(label);b.setAttribute('aria-pressed',String(p===state.pin));
+  b.onclick=()=>{state.pin=state.pin===p?'':p;state.view='map';renderScene();mark('#pinlist .pin','p',state.pin);pinCaption()};$('pinlist').appendChild(b);
+ }
+ pinCaption();
+}
+function pinCaption(){
+ let r=cur(),p=r.pads.find(p=>p[0]===state.pin);
+ $('fit').textContent=p?'已定位 '+r.ref+' · '+p[0]+' 脚　X '+p[2]+'　Y '+p[3]+' mm':(r.ref==='U1'?'仅列已接网络，41 包含九格接地焊盘。':'点网络可单独定位焊盘。')+' 顶面向下为正，CPL 向下为负。';
+}
+function select(ref,flip=true){
+ const a=get(ref);if(!a)return;
+ const changed=state.side!==a.side;
+ state.r=ref;state.pin='';state.side=a.side;
+ if(changed&&flip&&state.view==='3d')camera.home();
+ mark('[data-ref]','ref',ref);showDetails();renderScene();
+}
+function chooseUnit(t,ref=types[t].initial){
+ state.t=t;state.side=get(ref).side;state.r=ref;state.pin='';$('filter').value='';let b=board(),id=project();
+ $('code').textContent=id;$('boardName').textContent=b.label+'　'+b.w+' × '+b.h+' mm';$('badge').textContent='机贴 '+b.solder+'　手焊 '+b.manual;
+ mark('[data-t]','t',t);$('project').href=id+'/'+id+'.eprj3';$('project').textContent=t+' 原生工程';$('step').href='三维装配/'+id+'.step';$('step').textContent=t+' 三维 STEP';$('fab').href='生产资料/'+t+'_'+b.label+'/';$('fab').textContent=t+' 生产资料';
+ $('tipbar').textContent=t==='TX'?'手持端试排约 65 × 45 × 20 mm。电池预留空间 21 × 31 × 5 mm，包含保护板，出线另留空间。三维图中键帽、支片和麦克风仅供试排。':'接收器宽 24 mm，连天线和 USB-A 公头总长约 58.3 mm。相邻端口过近可接短延长线。固定脚的刚性模型局部相交，先单只试装。';
+ $('readme3d').hidden=t!=='TX';renderKeys();camera.home();select(ref,false);
+}
+function highlight(){
+ const r=cur(),m=board();let pts=[],svg='';
+ const all=r.pads.map(p=>[p[0],mirror(p[2]),p[3],p[4],p[5]]);if(!all.length)return;
+ const l=Math.min(...all.map(p=>p[1]-p[3]/2)),u=Math.min(...all.map(p=>p[2]-p[4]/2)),R=Math.max(...all.map(p=>p[1]+p[3]/2)),B=Math.max(...all.map(p=>p[2]+p[4]/2));
+ const s=Math.min(m.w/34,1);
+ const fmt=(x,y,w,h,stroke,fill,d,rx)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" stroke="'+stroke+'" fill="'+fill+'" stroke-width="'+d+'" rx="'+rx+'"/>';
+ svg+=fmt(l-.48*s,u-.48*s,R-l+.96*s,B-u+.96*s,'#ffec9a','#ffb12923',.16*s,.35*s);
+ for(let [key,x,y,w,h]of all){
+  let active=state.pin&&(key===state.pin||key.startsWith(state.pin+'_'));if(active)pts.push([x,y]);
+  if(!state.pin||active)svg+=fmt(x-w/2-.05,y-h/2-.05,w+.10,h+.10,active?'#fff':'#ffa723',active?'#ff7900dd':'#ffb00063',active?.15*s:.09*s,.09);
+ }
+ const cx=(l+R)/2,cy=(u+B)/2;let kx=pts.length?pts[0][0]:cx,ky=pts.length?pts[0][1]:cy;
+ const title=r.ref+(state.pin?' · '+state.pin:''),w=(title.length*1.02+1.55)*s,h=2.4*s;
+ let tx=(cx<m.w/2?R+1.5*s:l-1.5*s-w),ty=ky-h/2;
+ if(tx+w>m.w-.12||tx<.12){tx=cx-w/2;ty=u>m.h/2?u-h-1.35*s:B+1.35*s}
+ tx=Math.min(m.w-w-.18,Math.max(.18,tx));ty=Math.min(m.h-h-.18,Math.max(.18,ty));
+ const yy=Math.max(u,Math.min(B,ty+h/2)),xx=Math.max(l,Math.min(R,tx+w/2));
+ svg+='<path d="M'+(pts.length?kx:xx)+' '+(pts.length?ky:yy)+'L'+(tx+w/2)+' '+(ty+h/2)+'" stroke="#ffcd67" stroke-width="'+(.15*s)+'"/>';
+ svg+=fmt(tx,ty,w,h,'#fff2c3','#ffbf5a',.08*s,.38*s)+'<text x="'+(tx+w/2)+'" y="'+(ty+h*.73)+'" text-anchor="middle" font-family="Consolas,monospace" font-size="'+1.55*s+'" font-weight="700" fill="#132f32">'+esc(title)+'</text>';
+ $('boardLayer').setAttribute('viewBox','0 0 '+m.w+' '+m.h);$('boardLayer').innerHTML=svg;
+}
+function fitMap(){
+ const m=board(),v=$('viewport'),a=Math.max(1,Math.min((v.clientWidth-38)/m.w,(v.clientHeight-63)/m.h));
+ $('board').style.width=a*m.w+'px';$('board').style.height=a*m.h+'px';
+}
+$('board').onclick=e=>{
+ const b=$('board').getBoundingClientRect(),x=mirror((e.clientX-b.left)/b.width*board().w),y=(e.clientY-b.top)/b.height*board().h;
+ let pick='',best=Infinity;
+ for(let r of rows().filter(v=>v.side===state.side)){
+  let d=Math.hypot(r.x-x,r.y-y);
+  for(let p of r.pads)d=Math.min(d,Math.hypot(Math.max(0,Math.abs(p[2]-x)-p[4]*.5),Math.max(0,Math.abs(p[3]-y)-p[5]*.5)));
+  if(d<best){pick=r.ref;best=d}
+ }
+ if(pick&&best<2.6){$('filter').value='';renderKeys();select(pick)}
+};
+function renderScene(){
+ const m=board(),three=state.view==='3d';
+ mark('[data-view]','view',state.view);mark('[data-face]','face',state.side);
+ $('art').hidden=three;$('model').hidden=!three;$('modelBar').hidden=!three;$('mapBar').hidden=three;$('modelHelp').hidden=true;
+ $('axis').textContent=three?(state.t==='TX'?'上端为天线和麦克风':'上端为天线'):'↑　天线伸出 6.25 mm　↑';
+ $('dimension').textContent=three?(cur().kind==='留孔'?'J2、J3 为焊线孔，详见焊盘图':cur().ref+' · '+cur().role+'　橙色高亮'):(state.t==='TX'?'USB-C':'USB-A')+'　↓';
+ const uri='工程核对/'+state.t+'_'+state.side+'.svg';
+ if($('boardImage').getAttribute('src')!==uri){$('boardImage').src=uri;$('full').href=uri}
+ $('mapHint').textContent=state.side==='F'?'顶面 · 模组侧，点焊盘查料':'底面 · 按键侧，已左右翻转';
+ highlight();fitMap();if(three)draw();
+}
+
+const camera={a:-.45,b:-.33,z:1,
+home(){this.a=state.side==='F'?-.44:Math.PI-.44;this.b=-.32;this.z=1},
+scale(m){this.z=Math.max(.53,Math.min(3.4,this.z*m));draw()}
+};
+let gl,program,soft=false,dirty=false,held=false;
+const panelArt={},meshGroups={};
+function artImages(t){
+ if(!window.PTTArt)return;
+ for(const side of ['F','B']){
+  const id=t+'_'+side;if(panelArt[id])continue;
+  const a=panelArt[id]={done:false,image:new Image()};
+  a.image.onload=()=>{
+   a.w=a.image.naturalWidth;a.h=a.image.naturalHeight;
+   if(soft){
+    const c=document.createElement('canvas');c.width=a.w;c.height=a.h;
+    const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(a.image,0,0);
+    a.pixels=new Uint32Array(g.getImageData(0,0,a.w,a.h).data.buffer);
+   }
+   a.done=true;draw()
+  };
+  a.image.src='data:image/png;base64,'+window.PTTArt[id];
+ }
+}
+function useTextures(){
+ const sources=['F','B'].map(k=>panelArt[state.t+'_'+k]);
+ let avail=sources.every(a=>a&&a.done);
+ for(let i=0;i<2;i++){
+  const a=sources[i];
+  gl.activeTexture(gl.TEXTURE0+i);
+  if(!a.texture){
+   a.texture=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,a.texture);
+   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+   gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([25,121,102,255]));
+  }
+  gl.bindTexture(gl.TEXTURE_2D,a.texture);
+  if(a.done&&!a.ready){gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,a.image);a.ready=true}
+ }
+ gl.uniform1i(program.front,0);gl.uniform1i(program.back,1);gl.uniform2f(program.dims,board().w,board().h);return avail
+}
+function unpack64(src,Type){const a=atob(src),b=new Uint8Array(a.length);for(let i=0;i<a.length;i++)b[i]=a.charCodeAt(i);return new Type(b.buffer)}
+function openParts(){
+ if(meshGroups[state.t])return meshGroups[state.t];
+ if(!window.PTTMesh||!window.PTTMesh[state.t])throw Error('模型数据未加载');
+ const group=[];
+ for(const m of window.PTTMesh[state.t]){
+  const v=unpack64(m.v,Int16Array),f=unpack64(m.f,Uint16Array),buf=new Float32Array(f.length*6);
+  let offset=0;
+  for(let i=0;i<f.length;i+=3){
+   let a=f[i]*3,b=f[i+1]*3,c=f[i+2]*3,ux=v[b]-v[a],uy=v[b+1]-v[a+1],uz=v[b+2]-v[a+2],vx=v[c]-v[a],vy=v[c+1]-v[a+1],vz=v[c+2]-v[a+2],nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx,len=Math.hypot(nx,ny,nz);
+   if(len<1)continue;nx/=len;ny/=len;nz/=len;
+   for(let j=i;j<i+3;j++){
+    let k=f[j]*3;buf[offset++]=v[k]/350;buf[offset++]=v[k+1]/350;buf[offset++]=v[k+2]/350;buf[offset++]=nx;buf[offset++]=ny;buf[offset++]=nz;
+   }
+  }
+  let aux=/^(LiPo|Insul|MIC|MEMS|A_cap|B_cap)/.test(m.k),ref=m.k==='A_cap_reference'?'SW3':m.k==='B_cap_reference'?'SW4':m.k;
+  group.push({ref,aux,col:m.c.map(x=>x/255),data:buf.subarray(0,offset)});
+ }
+ meshGroups[state.t]=group;return group;
+}
+function look(){
+ let c=Math.cos(camera.a),s=Math.sin(camera.a),u=Math.cos(camera.b),v=Math.sin(camera.b);
+ return new Float32Array([c,s*v,-s*u,0,u,v,s,-c*v,c*u])
+}
+const vert='attribute vec3 point; attribute vec3 normal; uniform mat3 spin; uniform vec3 center; uniform vec3 scale; varying vec3 N; varying vec3 loc; void main(){loc=point; vec3 p=spin*(point-center); gl_Position=vec4(p*scale,1.0); N=spin*normal;}';
+const frag='precision mediump float; varying vec3 N; varying vec3 loc; uniform vec3 paint; uniform vec2 dims; uniform sampler2D front; uniform sampler2D back; uniform bool showBoard; void main(){vec3 n=normalize(N); if (n.z<0.0)n=-n; float lam=max(0.0,dot(n,normalize(vec3(-0.48,0.72,0.82)))); float shine=0.16*pow(max(0.0,dot(n,normalize(vec3(-0.28,0.42,1.0)))),17.0); float rim=0.11*pow(1.0-n.z,3.0); vec3 base=paint; if(showBoard && (loc.z>1.60 || loc.z<0.005)){ vec2 uv=vec2(loc.x,-loc.y)/dims; base=loc.z>0.8?texture2D(front,uv).rgb:texture2D(back,vec2(1.0-uv.x,uv.y)).rgb;shine*=0.24; } gl_FragColor=vec4(base*(0.46+0.62*lam)+vec3(shine+rim),1.0);}';
+function setupGL(can){
+ gl=can.getContext('webgl',{antialias:true,alpha:true,preserveDrawingBuffer:true});
+ if(!gl){soft=true;return}
+ const shader=(src,tp)=>{let a=gl.createShader(tp);gl.shaderSource(a,src);gl.compileShader(a);if(!gl.getShaderParameter(a,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(a));return a};
+ const p=gl.createProgram();gl.attachShader(p,shader(vert,gl.VERTEX_SHADER));gl.attachShader(p,shader(frag,gl.FRAGMENT_SHADER));gl.linkProgram(p);
+ if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));
+ gl.useProgram(p);program={p,pt:gl.getAttribLocation(p,'point'),nm:gl.getAttribLocation(p,'normal')};
+ for(const k of ['spin','paint','center','scale','front','back','dims','showBoard'])program[k]=gl.getUniformLocation(p,k);
+ gl.enableVertexAttribArray(program.pt);gl.enableVertexAttribArray(program.nm);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.clearColor(0,0,0,0);
+}
+function shaderDraw(can,geo,mat,center,px){
+ gl.viewport(0,0,can.width,can.height);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniformMatrix3fv(program.spin,false,mat);
+ gl.uniform3fv(program.center,center);gl.uniform3f(program.scale,2*px/can.width,2*px/can.height,-1/85);
+ const ready=useTextures();for(const m of geo){
+  gl.uniform1i(program.showBoard,Number(ready&&m.ref==='Board'));
+  if(!m.upload){m.upload=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,m.upload);gl.bufferData(gl.ARRAY_BUFFER,m.data,gl.STATIC_DRAW)}
+  gl.bindBuffer(gl.ARRAY_BUFFER,m.upload);gl.vertexAttribPointer(program.pt,3,gl.FLOAT,false,24,0);gl.vertexAttribPointer(program.nm,3,gl.FLOAT,false,24,12);
+  gl.uniform3fv(program.paint,m.ref===state.r?[1,.57,.12]:m.col);
+  gl.drawArrays(gl.TRIANGLES,0,m.data.length/6)
+ }
+}
+function cpuDraw(can,geo,M,ctr,px){
+ const ctx=can.getContext('2d'),w=can.width,h=can.height,frame=ctx.createImageData(w,h),dst=new Uint32Array(frame.data.buffer),depth=new Float32Array(w*h);depth.fill(-1e4);
+ const tri=new Float32Array(9);
+ for(const mesh of geo){
+  const d=mesh.data,col=mesh.ref===state.r?[1,.57,.12]:mesh.col;
+  for(let i=0;i<d.length;i+=18){
+   for(let k=0;k<3;k++){
+    const x=d[i+6*k]-ctr[0],y=d[i+6*k+1]-ctr[1],z=d[i+6*k+2]-ctr[2];
+    tri[k*3]=w*.5+px*(M[0]*x+M[3]*y+M[6]*z);tri[k*3+1]=h*.5-px*(M[1]*x+M[4]*y+M[7]*z);
+    tri[k*3+2]=M[2]*x+M[5]*y+M[8]*z;
+   }
+   const ax=tri[0],ay=tri[1],az=tri[2],bx=tri[3],by=tri[4],bz=tri[5],cx=tri[6],cy=tri[7],cz=tri[8];
+   const x0=Math.max(0,Math.ceil(Math.min(ax,bx,cx))),x1=Math.min(w-1,Math.floor(Math.max(ax,bx,cx))),y0=Math.max(0,Math.ceil(Math.min(ay,by,cy))),y1=Math.min(h-1,Math.floor(Math.max(ay,by,cy)));
+   if(x1<x0||y1<y0)continue;
+   let art=null;
+   if(mesh.ref==='Board'&&Math.abs(d[i+5])>.999){
+    const top=d[i+2]>.80;art=panelArt[state.t+(top?'_F':'_B')];if(!art?.pixels)art=null;
+   }
+   const A=bx-ax,B=by-ay,C=cx-ax,D=cy-ay,det=A*D-C*B;if(Math.abs(det)<.00001)continue;
+   const nx=d[i+3],ny=d[i+4],nz=d[i+5];
+   const sx=M[0]*nx+M[3]*ny+M[6]*nz,sy=M[1]*nx+M[4]*ny+M[7]*nz,sz=M[2]*nx+M[5]*ny+M[8]*nz,fl=sz<0?-1:1;
+   const light=255*(.46+.62*Math.max(0,fl*(-.40*sx+.60*sy+.69*sz))),spec=255*(.16*Math.pow(Math.max(0,fl*(-.25*sx+.37*sy+.89*sz)),17)+.11*Math.pow(1-Math.abs(sz),3));
+   const color=0xff000000|(Math.min(255,col[0]*light+spec)|0)|((Math.min(255,col[1]*light+spec)|0)<<8)|((Math.min(255,col[2]*light+spec)|0)<<16);
+   for(let y=y0;y<=y1;y++){
+    let a=((x0-ax)*D-C*(y-ay))/det,b=(A*(y-ay)-(x0-ax)*B)/det,idx=y*w+x0;
+    for(let x=x0;x<=x1;x++,idx++,a+=D/det,b-=B/det){
+     if(a<-.00001||b<-.00001||a+b>1.00001)continue;
+     const z=az+a*(bz-az)+b*(cz-az);if(z<depth[idx])continue;depth[idx]=z;
+     if(art){
+      const tx=(d[i]+a*(d[i+6]-d[i])+b*(d[i+12]-d[i]))/board().w;
+      const ty=-(d[i+1]+a*(d[i+7]-d[i+1])+b*(d[i+13]-d[i+1]))/board().h;
+      const txid=Math.min(art.w-1,Math.max(0,((d[i+2]>.8?tx:1-tx)*art.w)|0));
+      const tyid=Math.min(art.h-1,Math.max(0,(ty*art.h)|0));
+      dst[idx]=art.pixels[tyid*art.w+txid]||color;
+     }else dst[idx]=color
+    }
+   }
+  }
+ }
+ ctx.putImageData(frame,0,0);
+}
+function draw(){
+ if(dirty||state.view!=='3d')return;dirty=true;requestAnimationFrame(()=>{
+  dirty=false;if(state.view!=='3d')return;
+  try{
+   const can=$('model'),v=$('viewport'),geo=openParts().filter(m=>!m.aux||state.extra);
+   if(!gl&&!soft)setupGL(can);artImages(state.t);
+   const mult=soft?(held?.8:1.45):Math.min(2,window.devicePixelRatio||1.5);
+   const w=Math.round(v.clientWidth*mult),h=Math.round(v.clientHeight*mult);
+   if(w<1||h<1)return;
+   if(can.width!==w||can.height!==h){can.width=w;can.height=h}
+   let hand=state.t==='TX',center=hand?[18.3,-22.8,2.45]:[12,-22.9,1.5];
+   let px=Math.min(w/(hand?52:37),h/(hand?77:70))*camera.z;
+   (soft?cpuDraw:shaderDraw)(can,geo,look(),center,px);
+   $('modelHelp').hidden=true;
+  }catch(e){$('modelHelp').hidden=false;console.error(e)}
+ })
+}
+const cv=$('model');let last=null;
+cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);held=true;last=[e.clientX,e.clientY,e.pointerId]};
+cv.onpointermove=e=>{if(!last||e.pointerId!==last[2])return;camera.a+=(e.clientX-last[0])*.012;camera.b+=(e.clientY-last[1])*.012;last=[e.clientX,e.clientY,e.pointerId];draw()};
+cv.onpointercancel=cv.onlostpointercapture=cv.onpointerup=()=>{last=null;held=false;draw()};
+cv.addEventListener('wheel',e=>{if(!e.ctrlKey&&!e.altKey)return;e.preventDefault();camera.scale(e.deltaY>0?.86:1.16)},{passive:false});
+cv.onkeydown=e=>{
+ const inc={ArrowLeft:[-.16,0],ArrowRight:[.16,0],ArrowUp:[0,-.16],ArrowDown:[0,.16]}[e.key];if(!inc)return;e.preventDefault();camera.a+=inc[0];camera.b+=inc[1];draw()
+};
+$('reset').onclick=()=>{camera.home();draw()};$('in').onclick=()=>camera.scale(1.2);$('out').onclick=()=>camera.scale(1/1.2);$('extra').onchange=e=>{state.extra=e.target.checked;draw()};
+for(const b of $$('[data-t]'))b.onclick=()=>chooseUnit(b.dataset.t);
+for(const b of $$('[data-view]'))b.onclick=()=>{state.view=b.dataset.view;if(state.view==='3d'){if(cur().kind==='留孔')select('U1');camera.home()}renderScene()};
+for(const b of $$('[data-face]'))b.onclick=()=>{
+ let face=b.dataset.face;
+ if(face!==state.side){$('filter').value='';renderKeys();select(face==='F'?'U1':(state.t==='TX'?'SW3':'SW2'))}
+ camera.home();renderScene();
+};
+for(const b of $$('[data-find]'))b.onclick=()=>{const [t,r]=b.dataset.find.split(' ');state.view='map';chooseUnit(t,r);$('layout').scrollIntoView({behavior:'smooth'})};
+$('filter').oninput=()=>{
+ renderKeys();let s=filtered(),m=s.find(v=>v.ref===$('filter').value.trim().toUpperCase());
+ if(s.length&&(m||!s.includes(cur())))select((m||s[0]).ref)
+};
+$('filter').onkeydown=e=>{if(e.key==='Enter'&&filtered().length)select(filtered()[0].ref)};
+if(window.ResizeObserver)new ResizeObserver(()=>{fitMap();draw()}).observe($('viewport'));window.addEventListener('resize',()=>{fitMap();draw()});
+$('costs').oninput=()=>{
+ const a=$$('#costs input'),v=a.map(x=>x.valueAsNumber);
+ let text='填写有效金额，套数为 1 至 5 的整数。';
+ if(v.every(Number.isFinite)&&v.every(x=>x>=0)&&v[3]>=1&&v[3]<=5&&Number.isInteger(v[3])){
+  const sum=Math.round(v[0]*100)+Math.round(v[1]*100)+Math.round(v[2]*100);
+  text='本批共 ¥ '+(sum/100).toFixed(2)+'　·　装 '+v[3]+' 套，每套分摊 ¥ '+(sum/100/v[3]).toFixed(2);
+ }
+ $('total').textContent=text;
+};
+$('steps').onchange=()=>{$('progress').textContent=$$('#steps input:checked').length+' / '+$$('#steps input').length};
+chooseUnit('TX');
+</script>
+</body></html>

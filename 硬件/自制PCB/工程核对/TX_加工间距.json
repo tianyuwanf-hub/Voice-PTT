@@ -1,0 +1,230 @@
+{
+  "mechanical_hole_edge_gap_mm": 0.79,
+  "min_hole_to_hole_mm": 0.402,
+  "GTL": {
+    "islands": 74,
+    "island_min_distance_mm": 0.16513,
+    "nearest_points_mm": [
+      [
+        19.65,
+        18.4046
+      ],
+      [
+        19.8151,
+        18.4046
+      ]
+    ],
+    "smallest_hole_annular_copper_nominal_mm": 0.1299,
+    "npth_clearance_mm": 0.2563
+  },
+  "G1": {
+    "islands": 31,
+    "island_min_distance_mm": 0.25629,
+    "nearest_points_mm": [
+      [
+        17.71,
+        41.8269
+      ],
+      [
+        17.8443,
+        42.0452
+      ]
+    ],
+    "smallest_hole_annular_copper_nominal_mm": 0.1299,
+    "npth_clearance_mm": 0.2563
+  },
+  "G2": {
+    "islands": 138,
+    "island_min_distance_mm": 0.102,
+    "nearest_points_mm": [
+      [
+        37.099,
+        36.599
+      ],
+      [
+        37.201,
+        36.599
+      ]
+    ],
+    "smallest_hole_annular_copper_nominal_mm": 0.1299,
+    "npth_clearance_mm": 0.2563
+  },
+  "GBL": {
+    "islands": 22,
+    "island_min_distance_mm": 0.15796,
+    "nearest_points_mm": [
+      [
+        35.0552,
+        24.832
+      ],
+      [
+        35.204,
+        24.8852
+      ]
+    ],
+    "smallest_hole_annular_copper_nominal_mm": 0.1299,
+    "npth_clearance_mm": 0.2563
+  },
+  "GTS": {
+    "islands": 157,
+    "island_min_distance_mm": 0.14882,
+    "nearest_points_mm": [
+      [
+        18.9255,
+        45.8259
+      ],
+      [
+        19.0743,
+        45.8259
+      ]
+    ],
+    "via_barrel_gap_mm": 0.18043
+  },
+  "GBS": {
+    "islands": 28,
+    "island_min_distance_mm": 0.6384,
+    "nearest_points_mm": [
+      [
+        1.9,
+        11.1892
+      ],
+      [
+        1.9,
+        10.5508
+      ]
+    ],
+    "via_barrel_gap_mm": 0.26394
+  },
+  "GTP": {
+    "islands": 93,
+    "island_min_distance_mm": 0.19962,
+    "nearest_points_mm": [
+      [
+        18.9001,
+        47.1259
+      ],
+      [
+        19.0997,
+        47.1259
+      ]
+    ],
+    "via_barrel_gap_mm": 0.15799
+  },
+  "tracks_mm_by_net": {
+    "3V3": [
+      0.3,
+      0.32,
+      0.54,
+      0.58,
+      0.64
+    ],
+    "BAT": [
+      0.37,
+      0.38,
+      0.44,
+      0.68
+    ],
+    "BCLK": [
+      0.23
+    ],
+    "BOOT": [
+      0.22,
+      0.28
+    ],
+    "CC1": [
+      0.2
+    ],
+    "CC2": [
+      0.2
+    ],
+    "CK_SRC": [
+      0.23
+    ],
+    "DM": [
+      0.3
+    ],
+    "DP": [
+      0.3
+    ],
+    "EN": [
+      0.22,
+      0.23,
+      0.24,
+      0.28
+    ],
+    "GND": [
+      0.3,
+      0.34,
+      0.37,
+      0.38,
+      0.44,
+      0.45
+    ],
+    "KEY_A": [
+      0.23,
+      0.24
+    ],
+    "KEY_B": [
+      0.23,
+      0.24
+    ],
+    "LED_G": [
+      0.23
+    ],
+    "LED_Y": [
+      0.28
+    ],
+    "MIC_V": [
+      0.4
+    ],
+    "PROG": [
+      0.25
+    ],
+    "REC": [
+      0.23
+    ],
+    "RUN": [
+      0.26,
+      0.3
+    ],
+    "SD": [
+      0.23
+    ],
+    "STAT": [
+      0.3
+    ],
+    "SYS": [
+      0.4,
+      0.58,
+      0.66,
+      0.68
+    ],
+    "USB_N": [
+      0.19,
+      0.284,
+      0.3
+    ],
+    "USB_P": [
+      0.19,
+      0.284,
+      0.3
+    ],
+    "VBUS": [
+      0.28,
+      0.3,
+      0.34,
+      0.37,
+      0.43,
+      0.44,
+      0.46,
+      0.62
+    ],
+    "WS": [
+      0.23
+    ],
+    "WS_SRC": [
+      0.23
+    ]
+  },
+  "gerber_sha256": "1cb556a2d9def9d873b3fde717e8204cd197c9fba9bcf2e4cbc98355d6ae8737"
+}

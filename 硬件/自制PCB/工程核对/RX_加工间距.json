@@ -1,0 +1,160 @@
+{
+  "mechanical_hole_edge_gap_mm": 0.8,
+  "min_hole_to_hole_mm": 0.59,
+  "GTL": {
+    "islands": 48,
+    "island_min_distance_mm": 0.17326,
+    "nearest_points_mm": [
+      [
+        5.9919,
+        18.4046
+      ],
+      [
+        6.1651,
+        18.4046
+      ]
+    ],
+    "smallest_hole_annular_copper_nominal_mm": 0.11991,
+    "npth_clearance_mm": 0.25629
+  },
+  "G1": {
+    "islands": 13,
+    "island_min_distance_mm": 0.25629,
+    "nearest_points_mm": [
+      [
+        2.991,
+        8.1941
+      ],
+      [
+        2.8567,
+        7.9758
+      ]
+    ],
+    "smallest_hole_annular_copper_nominal_mm": 0.14988,
+    "npth_clearance_mm": 0.25629
+  },
+  "G2": {
+    "islands": 66,
+    "island_min_distance_mm": 0.25629,
+    "nearest_points_mm": [
+      [
+        23.4957,
+        33.2524
+      ],
+      [
+        23.2673,
+        33.1362
+      ]
+    ],
+    "smallest_hole_annular_copper_nominal_mm": 0.11991,
+    "npth_clearance_mm": 0.25629
+  },
+  "GBL": {
+    "islands": 12,
+    "island_min_distance_mm": 0.25229,
+    "nearest_points_mm": [
+      [
+        6.1095,
+        15.3892
+      ],
+      [
+        6.3605,
+        15.3645
+      ]
+    ],
+    "smallest_hole_annular_copper_nominal_mm": 0.14988,
+    "npth_clearance_mm": 0.25629
+  },
+  "GTS": {
+    "islands": 84,
+    "island_min_distance_mm": 0.11441,
+    "nearest_points_mm": [
+      [
+        3.7858,
+        1.6954
+      ],
+      [
+        3.9002,
+        1.6954
+      ]
+    ],
+    "via_barrel_gap_mm": 0.1966
+  },
+  "GBS": {
+    "islands": 14,
+    "island_min_distance_mm": 0.2984,
+    "nearest_points_mm": [
+      [
+        11.8508,
+        32.15
+      ],
+      [
+        12.1492,
+        32.15
+      ]
+    ],
+    "via_barrel_gap_mm": 0.27411
+  },
+  "GTP": {
+    "islands": 29,
+    "island_min_distance_mm": 0.3269,
+    "nearest_points_mm": [
+      [
+        18.9614,
+        26.7475
+      ],
+      [
+        19.2883,
+        26.7475
+      ]
+    ],
+    "via_barrel_gap_mm": 0.15899
+  },
+  "tracks_mm_by_net": {
+    "3V3": [
+      0.3,
+      0.41,
+      0.45,
+      0.46,
+      0.58
+    ],
+    "BOOT": [
+      0.22,
+      0.28
+    ],
+    "DM": [
+      0.284
+    ],
+    "DP": [
+      0.284
+    ],
+    "EN": [
+      0.22,
+      0.23,
+      0.24,
+      0.28
+    ],
+    "GND": [
+      0.3,
+      0.32,
+      0.38,
+      0.44,
+      0.45
+    ],
+    "USB_N": [
+      0.284,
+      0.3
+    ],
+    "USB_P": [
+      0.284,
+      0.3
+    ],
+    "VBUS": [
+      0.34,
+      0.42,
+      0.43,
+      0.56
+    ]
+  },
+  "gerber_sha256": "8cc32a9f5e83ea06429490be25e3e80b7ab4142e343e584c4bf69a468732d1dd"
+}

@@ -1,0 +1,3 @@
+PASS: 262144 key histories, tap/double/triple/hold, takeover, cancel, 12 min latch, timeout, sequence wrap, routing, stale frames, DSP
+PASS TX + RX: actual capture loop, buffer, release, A send, B takeover, 13 wake triples, gate, ACK loss, I2S fault and stalled link
+PASS USB simulation: 311 bytes config, 3 IAD, 2x16k mono, 1056 CDC bytes, triple-click gating, duplicates, B priority, wrap, tail & 100 reopen cycles

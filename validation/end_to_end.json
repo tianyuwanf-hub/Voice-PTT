@@ -1,0 +1,11 @@
+{
+  "file": "zh.wav",
+  "frames": 1119,
+  "pcm_bytes": 179040,
+  "cdc_bytes": 197168,
+  "parser_errors": 0,
+  "identical_pcm": true,
+  "transcript": "开饭时间早上9点至下午5点。",
+  "mock_insertions": 1,
+  "real_insertions": 0
+}
