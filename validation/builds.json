@@ -1,0 +1,41 @@
+[
+  {
+    "project": "ptt_tx",
+    "target": "esp32s3",
+    "sdk": "v5.5.3",
+    "app_size_bytes": 684800,
+    "boot_size_bytes": 18672,
+    "flash_args": [
+      "--flash_mode dio --flash_freq 80m --flash_size 4MB",
+      "0x0 bootloader/bootloader.bin",
+      "0x10000 ptt_tx.bin",
+      "0x8000 partition_table/partition-table.bin"
+    ]
+  },
+  {
+    "project": "ptt_rx",
+    "target": "esp32s2",
+    "sdk": "v5.5.3",
+    "app_size_bytes": 640416,
+    "boot_size_bytes": 19712,
+    "flash_args": [
+      "--flash_mode dio --flash_freq 80m --flash_size 4MB",
+      "0x1000 bootloader/bootloader.bin",
+      "0x10000 ptt_rx.bin",
+      "0x8000 partition_table/partition-table.bin"
+    ]
+  },
+  {
+    "project": "ptt_rx",
+    "target": "esp32s3",
+    "sdk": "v5.5.3",
+    "app_size_bytes": 668432,
+    "boot_size_bytes": 18672,
+    "flash_args": [
+      "--flash_mode dio --flash_freq 80m --flash_size 4MB",
+      "0x0 bootloader/bootloader.bin",
+      "0x10000 ptt_rx.bin",
+      "0x8000 partition_table/partition-table.bin"
+    ]
+  }
+]

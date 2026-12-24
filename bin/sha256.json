@@ -1,0 +1,11 @@
+{
+  "RX_S2/app.bin": "55fd6d7f941735a7b1415e6eaf742f210b9e3ac2ce244f14e6501da81b3274b6",
+  "RX_S2/bootloader.bin": "8e0d55d363579ad8194dab54ea2310dbef5526f3362ada88b5aab46012e0175f",
+  "RX_S2/partition-table.bin": "22309928a8c71c65a025c3e8e53ca928d3ca9cd4a8c3cc66eb588c4fe3092870",
+  "RX_S3/app.bin": "17def526ee9d2708e2b3b9bc76a171d8808dd8c99abb677b838d5d1214b2d3a6",
+  "RX_S3/bootloader.bin": "fb662332fc9c73e06f28e1a1d517c053ab08b690bc087f89857ca77a5a0f457a",
+  "RX_S3/partition-table.bin": "22309928a8c71c65a025c3e8e53ca928d3ca9cd4a8c3cc66eb588c4fe3092870",
+  "TX_S3/app.bin": "cf2323fb716287ea789e53c372e014eb50493c6a1491ad975b9bc3a178a72554",
+  "TX_S3/bootloader.bin": "07692b35baad6e0e77164e8c36e328cb55abf809556caf0cdbb40f038eae4e4d",
+  "TX_S3/partition-table.bin": "22309928a8c71c65a025c3e8e53ca928d3ca9cd4a8c3cc66eb588c4fe3092870"
+}

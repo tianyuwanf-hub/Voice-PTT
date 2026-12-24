@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="176mm" height="198mm" viewBox="0 0 176 198">
+<title>竖握版原大试握纸样</title>
+<desc>按原尺寸打印。机身长 65 毫米，宽 38 毫米。A 键中心离麦克风端 21.5 毫米，B 键中心离麦克风端 40.5 毫米。</desc>
+<style>
+text{font:3.4px "Microsoft YaHei",sans-serif;fill:#243e48}
+.h{font-size:6.4px;font-weight:bold}.mid{text-anchor:middle}.small{font-size:2.95px;fill:#506873}
+.dim{stroke:#6d828b;stroke-width:.24;fill:none}
+.letter{font:700 5.5px Arial;fill:white;text-anchor:middle}
+</style>
+<defs>
+<g id="face">
+<path d="M17.5 0H20.5A17.5 17.5 0 0 1 38 17.5V53.5A11.5 11.5 0 0 1 26.5 65H11.5A11.5 11.5 0 0 1 0 53.5V17.5A17.5 17.5 0 0 1 17.5 0Z" fill="#eef3f2" stroke="#213b43" stroke-width=".22"/>
+<ellipse cx="19" cy=".45" rx="1.2" ry=".45" fill="#263943"/>
+<rect x="14.4" y="63.6" width="9.2" height="1.2" rx=".58" fill="#263943"/>
+<circle cx="19" cy="21.5" r="6.5" fill="#276d9b"/>
+<circle cx="19" cy="40.5" r="5.75" fill="#ad5126"/>
+<text x="19" y="23.4" class="letter">A</text>
+<text x="19" y="42.4" class="letter">B</text>
+</g>
+</defs>
+<rect width="176" height="198" fill="white"/>
+<text x="8" y="14" class="h">竖握版 · 原大试握纸样</text>
+<text x="8" y="24">按 100% 原始尺寸打印，关闭“适应纸张”。先量下方校准线，正好 50 mm 再剪。</text>
+<path d="M8 30H168" stroke="#cad7db" stroke-width=".28"/>
+<text x="36" y="41" class="mid">沿轮廓剪下</text><text x="115" y="41" class="mid">中心距与外形尺寸 · mm</text>
+<g transform="translate(17 55)"><use href="#face"/><text x="19" y="-3.5" class="small mid">麦克风</text><text x="19" y="71" class="small mid">USB-C</text></g>
+<g transform="translate(96 55)">
+ <use href="#face"/>
+ <path class="dim" d="M0 1v-7m38 7v-7M0 -3.5H38M-3 0h-7m7 65h-7M-7 0V65M22 0h38M26.5 21.5H60M26 40.5H60M43 0V40.5M55 0V40.5"/>
+ <path class="dim" d="M-1 -2.5l2 -2m36 2 2 -2M-8 1l2 -2m-2 67 2 -2M42 1l2 -2m-2 23.5 2 -2m-2 21 2 -2M54 1l2 -2m-2 42.5 2 -2"/>
+ <rect x="15.5" y="-5.8" width="7" height="4" fill="white"/><text x="19" y="-2.3" class="mid">38</text>
+ <text x="-12" y="34" class="mid">65</text>
+ <text x="44.8" y="12">21.5</text><text x="44.8" y="32">19</text><text x="56.5" y="28">40.5</text>
+ <text x="19" y="71" class="mid small">A 直径 13　·　B 直径 11.5</text>
+</g>
+<path d="M8 135H168" stroke="#cad7db" stroke-width=".28"/>
+<text x="8" y="145">可把纸样临时贴在约 20 mm 厚的泡棉上，握住后试着用拇指在两键间移动。</text>
+<text x="8" y="154">试一次按住 A、单击 A、双击 B、三击 B。注意是否要挪动手掌，或容易碰到另一键。</text>
+<text x="8" y="163">低头看不到按键时，试试能否摸到略大、略高的 A 键。纸样只验证轮廓和位置。</text>
+<path d="M8 180H58M8 177v6m50 -6v6" stroke="#173746" stroke-width=".25" fill="none"/>
+<text x="33" y="176" class="mid">50 mm</text>
+<text x="168" y="182" class="small" text-anchor="end">PTT60　·　竖握版　·　草图定位</text>
+</svg>

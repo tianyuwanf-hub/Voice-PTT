@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="910" viewBox="0 0 1240 910" role="img" aria-labelledby="title desc">
+ <title id="title">双键无线语音遥控器 · 接线图</title>
+ <desc id="desc">手持端使用带充电电路的 S3 SuperMini。INMP441 的 SCK、WS、SD 分别接 GPIO4、5、6。L/R 接地。两个按键分别连接 GPIO1 和 GPIO2 与地。电脑端插一块已烧录的 S2 Mini。</desc>
+ <style>
+ :root{--bg:#fbfcfb;--ink:#172d38;--sub:#456373;--rule:#a2b7c0;--fine:#d6e1e2;--mic:#176e70;--car:#215c9e;--power:#b0492b;--purple:#6c4c9c;--aqua:#e1f1ec;--blue:#e5eff9;--violet:#eee9f6;--tint:#f1f5f6}
+ @media(prefers-color-scheme:dark){:root{--bg:#111c23;--ink:#ebf3f6;--sub:#b0c2cf;--rule:#637d8f;--fine:#365260;--mic:#78d7cd;--car:#8dcaff;--power:#ffac91;--purple:#c7acf6;--aqua:#173735;--blue:#172f45;--violet:#2a2440;--tint:#172833}}
+ @media print{:root{--bg:white;--ink:#132a35;--sub:#456373;--rule:#a2b7c0;--fine:#d6e1e2;--mic:#176e70;--car:#215c9e;--power:#b0492b;--purple:#6c4c9c;--aqua:#e1f1ec;--blue:#e5eff9;--violet:#eee9f6;--tint:#f1f5f6}}
+ text{font:18px "Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:var(--ink)}
+ .big{font-size:31px;font-weight:700}.h{font-weight:700;font-size:21px}.sm{font-size:16px;fill:var(--sub)}
+ .tag{font:600 18px Consolas,monospace}.end{text-anchor:end}.mid{text-anchor:middle}
+ .wire{fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+ .mic{stroke:var(--mic)}.car{stroke:var(--car)}.pwr{stroke:var(--power)}.vio{stroke:var(--purple)}
+ .mark{stroke:currentColor;stroke-width:2.2;fill:var(--bg)}
+ .rail{stroke:var(--fine);stroke-width:1.8}.dot{stroke:none;fill:var(--ink)}
+ .thin{fill:none;stroke:var(--rule);stroke-width:1.6}.sub{fill:var(--sub)}.hot{fill:var(--power)}.green{fill:var(--mic)}
+ </style>
+ <defs>
+  <g id="pad"><circle class="mark" r="5.6"/></g>
+  <g id="gnd" class="wire"><path d="M0 0v9m-12 0h24m-20 6h16m-12 6h8"/></g>
+  <g id="res" class="wire"><path d="M0 0v7l-6 4 12 7-12 7 12 7-12 7 6 4v7"/></g>
+  <g id="sw" class="wire"><path d="M0 0h15m42 0h22M15 -5l39 -16M36 -26v-10m-9 0h18"/>
+   <circle class="mark" cx="15" r="4"/><circle class="mark" cx="57" r="4"/></g>
+  <g id="usb"><rect x="-35" y="-12" width="70" height="24" rx="6" fill="var(--bg)" stroke="var(--sub)" stroke-width="2"/>
+   <rect x="-24" y="-5" width="48" height="10" rx="5" fill="var(--fine)" stroke="var(--rule)"/><path class="thin" d="M-16 0h32"/></g>
+ </defs>
+ <rect width="1240" height="910" fill="var(--bg)" style="color:var(--ink)"/>
+ <g style="color:var(--ink)">
+ <text x="48" y="58" class="big">双键语音遥控器</text>
+ <text x="1190" y="55" class="sm end">PTT60　/　按 GPIO 编号接线　/　功能示意，非焊盘位置图</text>
+ <path class="rail" d="M48 83H1192"/>
+ <text x="48" y="127" class="h">手持端</text>
+ <text x="146" y="126" class="sm">先用 USB 供电试音，确认板载充电规格后再接电池</text>
+ <text x="1190" y="126" class="sm end">全部信号均为 3.3 V　·　所有 GND 共地</text>
+ <rect x="157" y="196" width="184" height="335" rx="18" fill="var(--aqua)" stroke="var(--mic)" stroke-width="2"/>
+ <text x="249" y="232" class="h mid green">INMP441</text>
+ <g class="tag end" style="font-family:Consolas">
+   <text x="319" y="272" class="tag end hot">VDD</text><text x="319" y="322" class="tag end">SCK</text>
+   <text x="319" y="369" class="tag end">WS</text><text x="319" y="416" class="tag end">SD</text>
+   <text x="319" y="468" class="tag end">L/R</text><text x="319" y="512" class="tag end">GND</text>
+ </g>
+ <g transform="translate(217 370)"><rect x="-35" y="-41" width="70" height="82" rx="8" fill="var(--bg)" stroke="var(--rule)" stroke-width="1.8"/>
+  <circle r="21" class="wire mic" stroke-dasharray="3 5"/><circle r="6" fill="var(--mic)"/>
+ </g>
+ <text x="49" y="334" class="sm">背面声孔</text><path d="M51 368H143m-11 -7 11 7-11 7" class="wire mic"/>
+ <text x="50" y="395" class="sm">对准端面</text>
+ <rect x="534" y="196" width="275" height="366" rx="16" fill="var(--blue)" stroke="var(--car)" stroke-width="2"/>
+ <use href="#usb" transform="translate(671 195)"/>
+ <text x="671" y="169" class="sm mid">USB-C 充电及烧录</text>
+ <text x="671" y="236" class="h mid" style="fill:var(--car)">S3 SuperMini</text>
+ <text x="555" y="272" class="tag hot">3V3</text><text x="555" y="322" class="tag">GPIO4</text>
+ <text x="555" y="369" class="tag">GPIO5</text><text x="555" y="416" class="tag">GPIO6</text>
+ <text x="555" y="512" class="tag">GND</text>
+ <text x="788" y="322" class="tag end">GPIO1</text><text x="788" y="464" class="tag end">GPIO2</text>
+ <rect x="638" y="342" width="73" height="64" rx="4" fill="var(--bg)" stroke="var(--rule)" stroke-width="2"/>
+ <path class="thin" d="M645 338h58m0 72h-58M633 345v57m82 0v-57" stroke-dasharray="3 4"/>
+ <text x="675" y="381" class="tag mid sub">S3</text>
+ <text x="669" y="497" class="sm mid">板载充电</text>
+ <text x="640" y="543" class="tag mid hot">B+</text><text x="712" y="543" class="tag mid">B−</text>
+ <path class="wire pwr" d="M341 266H534"/>
+ <path class="wire mic" d="M341 316H534M341 363H534M341 410H534"/>
+ <text x="438" y="253" class="sm mid hot">3.3 V</text>
+ <text x="438" y="306" class="sm mid">BCLK</text>
+ <text x="438" y="353" class="sm mid">LRCLK</text>
+ <text x="438" y="400" class="sm mid">DOUT</text>
+ <path class="wire" d="M341 462H373V506H534M341 506H373M373 506v17M425 410v22M425 482v24"/>
+ <use href="#res" x="425" y="432"/><text x="443" y="451" class="sm">100 kΩ</text><text x="443" y="474" class="sm">按需补</text>
+ <use href="#gnd" x="373" y="523"/>
+ <circle cx="373" cy="506" r="4" class="dot"/><circle cx="425" cy="506" r="4" class="dot"/><circle cx="425" cy="410" r="4" fill="var(--mic)"/>
+ <g style="color:var(--mic)"><use href="#pad" x="341" y="266"/><use href="#pad" x="341" y="316"/><use href="#pad" x="341" y="363"/><use href="#pad" x="341" y="410"/><use href="#pad" x="341" y="462"/><use href="#pad" x="341" y="506"/></g>
+ <g style="color:var(--car)"><use href="#pad" x="534" y="266"/><use href="#pad" x="534" y="316"/><use href="#pad" x="534" y="363"/><use href="#pad" x="534" y="410"/><use href="#pad" x="534" y="506"/></g>
+ <g transform="translate(809 316)">
+  <path d="M0 0H237" class="wire car"/><use href="#pad" style="color:var(--car)"/>
+  <path d="M99 -69v9m0 50V0m-10 -69h20" class="wire"/><use href="#res" x="99" y="-60"/>
+  <circle class="dot" cx="99" r="4"/><text class="tag mid hot" x="99" y="-79">3V3</text>
+  <text class="sm" x="118" y="-29">10 kΩ</text><use href="#sw" x="237"/><use href="#gnd" x="316"/>
+  <text x="270" y="-65" class="h mid">上键 A · 听写</text><text x="270" y="51" class="sm mid">或 ChatGPT 语音</text>
+ </g>
+ <g transform="translate(809 458)">
+  <path d="M0 0H237" class="wire vio"/><use href="#pad" style="color:var(--purple)"/>
+  <path d="M99 -69v9m0 50V0m-10 -69h20" class="wire"/><use href="#res" x="99" y="-60"/>
+  <circle class="dot" cx="99" r="4"/><text class="tag mid hot" x="99" y="-79">3V3</text>
+  <text class="sm" x="118" y="-29">10 kΩ</text><use href="#sw" x="237"/><use href="#gnd" x="316"/>
+  <text x="270" y="-56" class="h mid">下键 B · Skydive</text><text x="270" y="51" class="sm mid">双键同时按，B 优先</text>
+ </g>
+ <path class="wire pwr" d="M640 562V607H523"/>
+ <path class="wire" d="M712 562V650H523"/>
+ <use href="#pad" x="640" y="562" style="color:var(--power)"/><use href="#pad" x="712" y="562"/>
+ <rect x="157" y="582" width="366" height="90" rx="9" fill="var(--tint)" stroke="var(--rule)" stroke-width="1.8"/>
+ <path class="thin" d="M466 582V672"/>
+ <text x="179" y="619" class="h">单节带保护电池包</text><text x="179" y="650" class="sm">3.7 V　350–500 mAh</text>
+ <text x="494" y="613" class="tag mid hot">+</text><text x="494" y="656" class="tag mid">−</text>
+ <text x="785" y="591" class="sm">麦板缺少去耦时，在 VDD 与 GND 间补 100 nF。</text>
+ <text x="785" y="625" class="sm">电池接专用焊盘，先核对极性和充电规格。</text>
+ <text x="785" y="659" class="sm">保留 GPIO19、GPIO20 给原生 USB。</text>
+ <path class="rail" d="M48 707H1192"/>
+ <text x="48" y="757" class="h">电脑端</text>
+ <text x="48" y="793" class="sm">接收器免焊</text>
+ <text x="48" y="825" class="sm">电脑 USB 供电</text>
+ <text x="331" y="799" class="tag mid green">ESP-NOW</text>
+ <path class="wire mic" d="M256 817H424" stroke-dasharray="4 7"/><path class="wire mic" d="M413 809l11 8-11 8"/>
+ <rect x="451" y="750" width="223" height="107" rx="10" fill="var(--violet)" stroke="var(--purple)" stroke-width="2"/>
+ <path d="M463 760H652M463 847H652" stroke="var(--purple)" stroke-width="5" stroke-dasharray="3 11" stroke-linecap="round"/>
+ <text x="554" y="796" class="h mid">S2 Mini</text><text x="554" y="826" class="sm mid">刷 RX_S2</text>
+ <path class="wire" d="M675 802H958"/><use href="#usb" transform="translate(674 802) rotate(90)"/>
+ <text x="814" y="781" class="sm mid">USB-C 数据线</text>
+ <rect x="959" y="746" width="224" height="104" rx="6" fill="var(--tint)" stroke="var(--sub)" stroke-width="2"/>
+ <path class="thin" d="M1071 850v14m-43 0h86"/>
+ <text x="1071" y="788" class="h mid">Windows</text><text x="1071" y="820" class="sm mid">两路麦克风 + 听写</text>
+ </g>
+</svg>

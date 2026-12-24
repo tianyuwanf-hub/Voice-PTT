@@ -1,0 +1,14 @@
+bitarray==3.12.4
+bitstring==4.4.0
+cffi==2.1.1
+cryptography==44.0.3
+ecdsa==0.19.2
+esptool==4.14.0
+intelhex==2.3.0
+pycparser==3.12
+pyserial==3.5
+PyYAML==6.0.4
+reedsolo==1.7.0
+six==1.17.0
+tibs==0.5.7
+typing_extensions==4.16.0

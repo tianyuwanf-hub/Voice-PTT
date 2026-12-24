@@ -1,0 +1,20 @@
+﻿立创编号,型号,规格或描述,TX 位号,TX 件数,RX 位号,RX 件数,海外物料分类,海外 PCBA 标注,JLCPCB 公开资料 非国内库存与报价
+C51118,AP2112K-3.3TRG1,AP2112K-3.3TRG1,U2,1,U2,1,Extended,Economic and Standard,https://jlcpcb.com/partdetail/C51118
+C7519,USBLC6-2SC6,USBLC6-2SC6,U3,1,U3,1,Extended,Economic and Standard,https://jlcpcb.com/partdetail/C7519
+C424093,MCP73831T-2ACI/OT,MCP73831T-2ACI/OT,U4,1,,0,Extended,Economic and Standard,https://jlcpcb.com/partdetail/MicrochipTech-MCP73831T_2ACIOT/C424093
+C165948,TYPE-C-31-M-12,TYPE-C-31-M-12,J1,1,,0,Extended,Economic and Standard,https://jlcpcb.com/partdetail/C165948
+C15127,AO3401A,AO3401A,Q1,1,,0,Basic,Economic and Standard,https://jlcpcb.com/partdetail/C15127
+C2480,SS14,SS14,D1,1,,0,Basic,Economic and Standard,https://jlcpcb.com/partdetail/C2480
+C72038,19-213/Y2C-CQ2R2L/3T(CY),19-213/Y2C-CQ2R2L/3T(CY),D2,1,,0,Extended,Economic and Standard,https://jlcpcb.com/partdetail/EverlightElec-/C72038
+C72043,19-217/GHC-YR1S2/3T,19-217/GHC-YR1S2/3T,D3,1,,0,Extended,Economic and Standard,https://jlcpcb.com/partdetail/EverlightElec-/C72043
+C23345,0603WAF220JT5E,22Ω,"R1,R2,R15,R16,R17",5,"R1,R2",2,Basic,Economic and Standard,https://jlcpcb.com/partdetail/C23345
+C25804,0603WAF1002T5E,10kΩ,"R3,R4,R5,R6,R8",5,"R3,R4",2,Basic,Economic and Standard,https://jlcpcb.com/partdetail/C25804
+C25803,0603WAF1003T5E,100kΩ,"R7,R14",2,,0,Basic,Economic and Standard,https://jlcpcb.com/partdetail/C25803
+C4190,0603WAF2201T5E,2.2kΩ,"R9,R10",2,,0,Basic,Economic and Standard,https://jlcpcb.com/partdetail/C4190
+C23186,0603WAF5101T5E,5.1kΩ,"R11,R12",2,,0,Basic,Economic and Standard,https://jlcpcb.com/partdetail/23913-0603WAF5101T5E/C23186
+C21190,0603WAF1001T5E,1kΩ,R13,1,,0,Basic,Economic and Standard,https://jlcpcb.com/partdetail/C21190
+C15849,CL10A105KB8NNNC,1uF,"C1,C9",2,C1,1,Basic,Economic and Standard,https://jlcpcb.com/partdetail/C15849
+C14663,CC0603KRX7R9BB104,100nF,"C2,C6",2,C2,1,Basic,Economic and Standard,https://jlcpcb.com/partdetail/C14663
+C45783,CL21A226MAQNNNE,22uF,C3,1,C3,1,Basic,Economic and Standard,https://jlcpcb.com/partdetail/C45783
+C19666,CL10A475KO8NNNC,4.7uF,"C4,C7",2,C4,1,Basic,Economic and Standard,https://jlcpcb.com/partdetail/CL10A475KO8NNNC/C19666
+C96446,CL10A106MA8NRNC,10uF,"C5,C8",2,C5,1,Basic,Economic and Standard,https://jlcpcb.com/partdetail/C96446

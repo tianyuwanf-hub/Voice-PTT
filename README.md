@@ -1,2 +1,25 @@
-# Voice-PTT
-Wireless dual-button voice interaction device: TX/RX hardware, PCB, firmware, PC software and validation.
+# Voice-PTT | 双键无线语音交互设备
+
+用于电脑的双键无线语音交互设备，采用手持端 TX 和直插电脑的 USB 接收端 RX；竖握双键版，自制双 PCB R1。通过按键区分本地离线听写、ChatGPT 语音和 Skydive 交互；实际应用行为需取得用户授权并经实物测试。
+
+## 项目目录
+
+| 路径 | 内容 |
+| --- | --- |
+| [先看这个.md](先看这个.md) | 项目功能、按键使用及入口 |
+| [硬件/自制PCB](硬件/自制PCB/) | 嘉立创 EDA Pro TX/RX 原理图和 PCB 原生工程、生产资料、三维装配 STEP、焊接说明、采购/BOM/SMT CPL、工程核对 |
+| [硬件/布局](硬件/布局/) | 旧开发板试握与空间排布、原大预览、STEP、脚本 |
+| [firmware](firmware/) | TX、RX、共享 C 源码及 ESP-IDF 构建配置、TinyUSB 及许可证 |
+| [bin](bin/) | TX_S3、RX_S3、RX_S2 已编译的 app、bootloader 和分区表；SHA-256 清单 |
+| [pc](pc/) | Windows 端离线语音、按键、串口和输入控制 |
+| [tools](tools/) | 烧录、导出构建和配对脚本 |
+| [tests](tests/) 与 [validation](validation/) | 软件测试代码、结果和验证记录 |
+
+## 开发及复查
+
+先读 [开发与复测](开发与复测.md) 和 [烧录与试机](烧录与试机.md)，硬件资料见 [打样与焊接](硬件/自制PCB/打样与焊接.md)。已有编译、DRC/网表资料、Gerber、CPL、STEP 和软件模拟记录；实际 PCB 样板、射频、收音、续航、USB 合规及应用测试仍待实测，不能以文件存在替代验收。
+
+## 运行依赖
+
+本机完整迁移副本保留原先的离线识别模型和预装依赖。公开源代码仓库沿用原工程的忽略规则，不直接重新发布第三方预装 Python 二进制库或 SenseVoice 权重；请按 [DEPENDENCIES.md](DEPENDENCIES.md) 获取并恢复所需依赖。所有本项目原始固件、硬件、STEP 和生产资料以及软件源码均保留。各第三方代码和模型遵循其原许可。
+
